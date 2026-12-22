@@ -388,6 +388,44 @@ footer nav a{font-size:12px}
 @media(max-width:600px){.hero .note{right:18px;bottom:18px;line-height:1.6}.scrolldown{display:none}}
 #filters{margin-top:28px}
 #plans{margin-top:32px}
+
+/* 3D bird's-eye view */
+.mp{overflow-x:clip}
+.v3{position:relative;width:100vw;margin:44px 0 0 calc(50% - 50vw);--g:max(18px,calc(50vw - 572px))}
+.v3head{padding:0 var(--g);display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin-bottom:18px}
+.v3head h3{font:400 clamp(20px,2.4vw,27px)/1.2 var(--tr);letter-spacing:.2em;margin:0}.v3head span{font-size:14px;color:var(--sub);letter-spacing:.12em}
+.v3stage{position:relative;height:clamp(460px,76vh,780px);overflow:hidden;background:#e6ecec;user-select:none;-webkit-user-select:none}
+.v3stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}.v3stage canvas:active{cursor:grabbing}
+#v3msg{position:absolute;inset:0;margin:auto;height:2em;text-align:center;color:#555;font-size:14px;letter-spacing:.1em;pointer-events:none}
+#v3lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#v3lab>*{position:absolute;left:0;top:0;white-space:nowrap;margin:0;line-height:1.3}
+.v3-l{pointer-events:auto;font:500 13px var(--tr);letter-spacing:.02em;color:#111;background:#fffffff2;border:0;padding:3px 8px;cursor:pointer}
+.v3-l:hover{background:#d6e1e4}.v3-l.on{background:#111;color:#fff;padding:5px 11px;font-size:15px}
+.v3-z{font:500 19px var(--min);letter-spacing:.1em;color:#111;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 2px #fff}
+.v3-s{font:500 12px var(--min);letter-spacing:.08em;color:#333;text-shadow:0 0 5px #fff,0 0 8px #fff}
+.v3-e{font:500 16px var(--min);letter-spacing:.2em;color:#4a626b}
+.v3card{position:absolute;left:var(--g);bottom:calc(var(--n,0px) + 28px);width:270px;background:light-dark(#fffffff5,#101010f2);color:var(--ink);padding:22px 24px 14px}
+.v3card .no{font:400 34px/1.1 var(--tr);letter-spacing:.06em}.v3card .ty{font:italic 15px/1.4 var(--gar);color:var(--sub);min-height:1.4em}
+.v3card .pr{font:400 30px/1.3 var(--gar);font-variant-numeric:lining-nums;margin-top:10px}.v3card .mt{font-size:13px;line-height:1.8;color:var(--sub)}
+.v3card button{font:14px var(--min);letter-spacing:.08em;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);cursor:pointer;min-height:44px;margin-top:12px;width:100%;text-align:left;padding:6px 0 0}
+.v3card button:hover{opacity:.55}
+.v3ctl{position:absolute;right:var(--g);bottom:calc(var(--n,0px) + 28px);display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line)}
+.v3ctl button{min-width:48px;min-height:44px;padding:0 16px;border:0;background:light-dark(#fffffff5,#101010f2);color:var(--ink);font:14px var(--min);letter-spacing:.08em;cursor:pointer}
+.v3ctl button:hover{background:light-dark(#e8eeef,#26343a)}.v3ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.v3{--n:0px}.v3note{padding:0 var(--g);margin:14px 0 0}
+.v3 .v3card,.v3 .v3ctl{bottom:auto}
+.v3 .v3card{top:calc(clamp(460px,76vh,780px) - 218px)}.v3 .v3ctl{top:calc(clamp(460px,76vh,780px) - 16px)}
+.v3.off .v3stage{height:auto;padding:26px var(--g)}.v3.off #v3msg{position:static;height:auto;text-align:left}.v3.off :is(.v3ctl,.v3card,.v3note){display:none}
+@media(max-width:760px){.v3stage{height:min(62vh,520px)}.v3 .v3card,.v3 .v3ctl{position:static;width:auto;margin:0 var(--g)}.v3 .v3ctl{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr)}.v3ctl button{padding:0 4px}.v3ctl [data-z]{grid-column:span 2}.v3 .v3card{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:16px 18px 8px;margin-top:12px;border:1px solid var(--line)}.v3card .pr{margin:0;text-align:right;font-size:26px}.v3card .no{font-size:28px}.v3card .ty{order:3}.v3card .mt{order:4;text-align:right}.v3card button{order:5;grid-column:1/-1}}
+/* land use */
+.lu{margin-top:clamp(60px,8vw,100px)}
+.lubar{display:flex;gap:2px;height:64px;margin:26px 0 0}.lubar i{display:block}
+.u1{background:light-dark(#b9c2ab,#4c5743)}.u2{background:var(--ink)}.u3{background:light-dark(#c9c5bb,#56524a)}.u4{background:light-dark(#8b9a97,#50605d)}
+.lul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px clamp(16px,3vw,40px);margin:20px 0 16px}
+.lul div{margin:0}.lul dt{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.06em}.lul dt i{width:14px;height:14px;flex:none}
+.lul dd{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-variant-numeric:lining-nums}.lul b{font:400 34px/1.2 var(--gar)}.lul b small{font-size:18px;margin-left:2px}.lul dd span{font:16px var(--gar);color:var(--sub)}
+@media(max-width:700px){.lul{grid-template-columns:repeat(2,minmax(0,1fr))}.lubar{height:46px}}
+.lul b,.lul b small,.lul dd span{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
@@ -477,6 +515,13 @@ footer nav a{font-size:12px}
  <div class="wrap">
   <div class="sh fade"><h2 translate="no">MASTER PLAN</h2><span><span data-i18n="m.sub">24区画の割付図 — 区画を選んでください</span></span></div>
   <p class="fade" style="max-width:46em"><span data-i18n="m.p">区画をクリックすると、面積、予定価格、海岸までの距離と、実際の地図上の位置が表示されます。番号に線を引いた8区画には、その土地のための邸宅の提案があります。</span></p>
+  <div class="v3" id="v3">
+   <div class="v3head"><h3 translate="no">BIRD’S-EYE VIEW</h3><span data-i18n="v.sub">3Dで見る24区画</span></div>
+   <div class="v3stage" id="v3stage" role="group" aria-label="24区画の3D鳥瞰図。同じ区画は下の割付図でも選べます" data-i18n-aria-label="ar.v3"><p id="v3msg" aria-live="polite"></p><div id="v3lab" aria-hidden="true"></div></div>
+   <div class="v3card" id="v3card"></div>
+   <div class="v3ctl" id="v3ctl" role="group" aria-label="3D表示の操作" data-i18n-aria-label="ar.v3c"><button type="button" data-v="all" aria-pressed="true"><span data-i18n="v.all">鳥瞰</span></button><button type="button" data-v="top" aria-pressed="false"><span data-i18n="v.top">真上</span></button><button type="button" data-v="z1" aria-pressed="false"><span data-i18n="z.1">区画①</span></button><button type="button" data-v="z3" aria-pressed="false"><span data-i18n="z.3">区画③</span></button><button type="button" data-z=".78" aria-label="拡大" data-i18n-aria-label="ar.zi">＋</button><button type="button" data-z="1.28" aria-label="縮小" data-i18n-aria-label="ar.zo">−</button></div>
+   <p class="note v3note"><span data-i18n="v.hint">左右にドラッグすると回転します。区画を押すと選べます。</span><br><span data-i18n="v.note">地形は国土地理院の標高データを加工し、高さを1.5倍に強調しています。海岸線と県道はOpenStreetMapによります。区画と道路の位置は検討図に基づき、建物と樹木はイメージです。</span></p>
+  </div>
   <div class="filters" id="filters" role="group" aria-label="エリアと価格で絞り込み" data-i18n-aria-label="ar.filter"></div>
   <div class="plan">
    <p class="note swipe"><span data-i18n="m.swipe">← 横にスクロールして全区画をご覧ください →</span></p>
@@ -493,6 +538,13 @@ footer nav a{font-size:12px}
    <div id="pmedia"></div>
    <div id="panel" aria-live="polite"></div>
    <div class="locw"><div class="note" style="margin:0 0 8px"><span data-i18n="m.loc">実際の位置（上が北・OpenStreetMap）</span></div><svg viewBox="0 0 300 447" id="loc" role="img" aria-label="選択した区画の実際の位置" data-i18n-aria-label="ar.loc"><rect width="100%" height="100%" class="sea"/><path d="M-71.4 524.8L356.5 524.8L364.8 516.0L371.4 500.8L371.4 -77.9L278.3 -77.9L271.9 -76.1L264.7 -77.9L265.2 -73.5L261.6 -71.4L257.7 -63.6L254.3 -63.4L253.5 -59.5L243.8 -52.3L238.5 -52.6L240.1 -48.5L235.4 -45.1L234.4 -39.9L232.2 -40.3L233.5 -38.2L231.7 -36.2L228.5 -36.4L226.7 -31.1L223.1 -31.6L221.1 -24.8L218.0 -25.2L218.0 -19.7L213.5 -16.3L210.6 -16.7L210.6 -13.9L208.0 -14.8L208.7 -11.0L205.3 -10.2L208.2 -6.4L206.7 -3.6L193.9 7.1L189.9 5.7L191.7 9.9L188.7 12.0L192.0 18.9L188.9 21.4L190.4 24.9L188.9 32.5L186.1 32.4L185.4 36.6L183.4 36.0L182.4 37.5L185.2 41.6L186.9 49.7L183.9 50.3L184.0 55.5L179.1 57.9L178.0 65.6L171.8 75.8L166.9 78.2L168.2 80.6L166.1 83.0L162.2 83.1L164.6 88.5L160.6 92.6L163.8 95.7L163.2 99.3L160.6 100.2L162.0 102.1L160.0 105.9L156.4 105.5L158.3 109.5L157.3 111.5L151.4 114.9L154.4 121.2L152.4 125.4L149.9 126.3L151.0 129.3L149.5 131.8L146.3 131.5L147.6 133.5L145.9 137.7L143.7 135.6L141.6 136.7L140.5 143.3L144.3 144.1L139.2 152.3L139.3 155.3L137.3 157.4L132.1 156.1L137.9 163.8L138.4 167.1L133.1 175.3L130.0 176.4L131.7 180.6L126.5 188.2L122.9 188.8L125.9 194.4L123.0 198.9L119.3 199.5L117.7 201.7L124.4 205.8L121.5 212.0L112.3 219.5L97.4 225.9L81.9 237.7L35.8 257.3L30.8 256.7L28.0 259.6L25.9 256.5L24.7 260.1L22.8 256.7L21.6 262.1L19.3 259.7L17.1 261.8L14.2 269.9L3.0 265.2L5.4 272.8L3.3 274.8L-1.3 275.1L-3.1 279.1L-8.0 274.5L-10.1 280.3L-17.8 280.2L-14.8 289.1L-18.3 290.8L-23.7 289.4L-21.6 294.2L-28.3 298.1L-29.8 296.0L-33.0 296.3L-33.5 301.7L-37.2 299.1L-40.1 304.5L-39.2 308.1L-43.6 311.5L-50.2 310.3L-53.8 320.0L-58.9 320.8L-63.9 318.8L-59.8 323.8L-65.3 326.8L-66.2 332.4L-70.1 330.9L-71.4 337.7L-71.4 510.6L-65.5 520.1L-60.0 524.8L84.9 524.8L-71.4 524.8Z" class="land"/><path d="M139.7 268.1L142.2 270.8L165.5 278.0L170.6 277.9L201.7 273.4L211.8 263.4L212.0 258.2L202.3 237.6L201.8 201.4L203.2 194.2L222.2 154.4L233.2 125.5L254.9 96.3L261.9 80.5L276.5 63.0L288.4 53.3L291.8 43.2L296.4 38.7L307.3 31.9L307.6 28.4L304.5 24.5L288.5 12.5L283.1 12.1L263.3 22.6L252.3 33.1L237.7 61.0L233.1 66.8L225.9 72.4L220.5 80.7L216.9 84.1L212.6 90.0L210.4 96.8L206.7 101.4L204.0 115.6L198.2 125.7L194.4 129.6L192.7 133.6L175.9 155.6L171.6 163.2L165.0 169.5L161.9 175.4L141.6 193.4L141.3 196.3L144.4 202.7L156.4 211.5L166.3 212.5L168.8 213.9L175.1 224.2L175.4 233.0L174.6 238.6L171.5 242.9L169.8 250.0L167.5 251.0L158.3 250.8L155.9 251.4L149.8 259.7L140.3 264.7Z" class="fz"/><path d="M165.7 389.7L170.6 378.8L170.7 365.1L172.6 358.1L180.6 348.2L202.0 334.3L202.7 332.3L202.0 320.6L202.9 316.0L213.0 301.3L213.2 297.4L211.2 295.6L206.8 294.5L202.7 291.1L191.5 286.7L180.9 286.4L167.3 283.7L158.2 280.3L153.3 280.1L148.2 277.2L143.9 277.8L142.0 281.1L145.0 288.2L143.6 293.0L145.4 310.5L143.6 318.9L140.9 320.7L130.3 322.3L115.4 336.0L114.7 339.6L117.7 344.4L118.0 347.5L112.9 354.0L94.8 361.1L86.5 362.1L84.1 360.4L83.7 357.6L87.5 353.3L88.3 348.4L92.7 340.6L98.7 337.2L101.7 333.6L106.9 332.2L108.9 330.3L110.0 318.5L108.7 314.8L109.5 312.2L112.1 310.7L124.7 308.5L126.4 306.7L128.6 299.9L128.0 290.9L121.0 276.8L107.8 268.0L98.4 268.1L96.9 269.5L94.6 275.9L57.5 308.1L41.1 337.0L25.8 375.6L21.2 379.7L20.4 386.9L7.8 402.6L9.0 406.9L13.0 407.5L17.8 405.6L23.3 405.3L28.4 407.6L36.0 414.9L43.0 433.9L57.5 442.5L60.8 442.0L71.6 435.4L96.1 433.6L111.9 429.5L122.8 420.3L129.5 416.7L154.2 417.0L161.4 413.8L167.0 403.9Z" class="fz"/><path d="M279.9 22.3L280.2 21.2L279.6 19.8L278.1 19.6L277.1 20.1L265.0 39.7L221.0 117.5L206.9 144.1L198.9 160.6L194.9 170.4L192.6 176.8L189.1 188.9L181.4 223.1L179.9 232.2L179.1 243.5L178.4 248.5L175.9 255.8L168.3 267.9L168.2 269.2L169.1 270.0L170.4 270.1L171.2 269.2L177.8 259.5L181.0 252.0L182.9 244.0L183.4 232.6L184.8 223.6L192.5 189.5L196.0 178.0L198.3 171.6L202.2 161.8L210.1 145.5L224.0 119.3L260.0 55.6L268.0 41.4Z" class="ir"/><path d="M38.0 367.8L37.7 368.9L38.0 370.1L39.4 370.6L40.6 370.3L72.2 338.3L86.4 322.2L100.7 304.8L110.0 292.0L117.2 278.1L117.4 277.2L116.9 276.2L115.5 275.8L114.2 276.3L109.2 286.3L104.5 294.0L83.7 320.0L69.6 335.8Z" class="ir"/><path d="M40.7 368.3L40.0 367.2L38.7 367.2L37.6 367.9L37.5 369.2L41.6 383.2L42.9 386.3L46.3 391.6L51.0 396.2L53.9 398.2L60.4 401.6L63.7 402.8L67.2 403.8L73.9 404.9L77.4 405.2L84.5 404.6L94.4 402.5L114.9 396.4L131.0 390.1L139.5 385.6L144.2 381.5L148.4 377.2L151.6 372.0L153.0 369.1L161.7 345.5L165.0 339.1L167.9 334.7L175.1 326.7L178.2 322.4L181.1 317.4L182.8 312.6L183.8 307.8L183.6 303.4L182.7 300.9L181.7 298.6L178.7 295.6L170.6 289.3L169.5 289.3L168.4 290.1L168.1 291.2L168.6 292.2L176.6 298.1L178.8 300.7L179.7 302.1L180.1 303.7L180.3 307.5L179.3 311.7L177.7 316.1L175.3 320.4L172.3 324.5L165.1 332.4L162.0 337.3L158.3 344.3L149.9 368.0L147.2 372.8L144.1 377.1L139.8 381.0L137.6 382.5L129.7 387.0L114.1 393.2L103.6 396.3L83.7 401.1L77.5 401.6L74.5 401.5L68.1 400.3L64.9 399.5L58.6 396.9L53.2 393.5L49.1 389.5L45.9 384.6L44.7 382.0Z" class="ir"/><path d="M-5.5 491.4L-8.5 497.9L-26.3 516.9L-28.7 521.8L-29.4 525.0L-29.1 530.7L-27.9 534.5L-20.3 545.5L-18.0 550.1L-13.5 566.2L-11.7 570.3L-9.6 573.5L-7.0 576.1L-1.7 579.0L3.8 580.0L16.5 579.5L20.5 580.4L22.9 582.0L27.9 588.5L41.3 610.1L45.1 627.9L46.8 631.8L50.3 636.5L54.7 639.8L57.8 641.3L77.3 645.2L82.4 647.3L85.3 649.4L99.0 664.4L101.2 668.9L101.4 672.5L100.2 676.3L95.1 685.1L94.3 688.7L94.9 692.5L98.0 697.5L105.4 704.0L108.8 708.0L123.5 738.6L124.4 741.1L124.2 745.2L118.6 770.7L116.0 779.3L99.3 820.7L92.1 834.2L88.2 839.3L83.4 843.0L69.4 850.0L66.3 853.2L64.6 855.7L56.1 874.2L49.8 890.6L48.3 896.6L48.2 903.1L55.3 934.8L55.2 938.3L52.4 944.0L24.5 966.6L11.2 973.8L4.1 979.0L-21.1 1004.7L-24.9 1007.2L-29.0 1008.9L-32.5 1009.5L-61.9 1012.2L-66.6 1013.3L-82.4 1019.3L-89.8 1024.7L-99.5 1037.0L-104.9 1045.6L-126.4 1092.1L-140.1 1114.4L-150.0 1138.3L-153.6 1147.2L-156.6 1157.9L-161.1 1186.0L-160.7 1194.4L-154.7 1217.2L-154.2 1222.1L-157.5 1247.7L-156.6 1266.1L-157.6 1280.7L-157.4 1286.7L-155.5 1293.8L-153.2 1297.8L-136.0 1320.5L-131.7 1327.8L-128.5 1337.4L-127.7 1345.5L-128.8 1351.1L-132.1 1359.8L-143.9 1387.7L-152.6 1401.9L-165.4 1420.3L-178.8 1442.7L-190.2 1459.9L-192.9 1465.6L-195.4 1473.3L-196.9 1481.3L-204.3 1526.6L-205.7 1543.8" class="rd206"/><path d="M115.5 235.4L112.6 238.5" class="rd206"/><path d="M355.5 -221.4L350.1 -207.0L344.2 -200.0L337.6 -194.0L335.5 -189.9L334.6 -186.5L334.1 -173.0L335.6 -166.4L340.5 -151.6L341.6 -145.7L341.2 -134.3L337.9 -112.7L335.1 -107.6L324.9 -96.9L310.2 -75.3L307.3 -69.8L306.8 -62.7L310.2 -26.6L309.4 -22.7L301.5 -11.0L294.8 -4.4L266.0 18.0L254.0 25.6L250.7 28.5L234.0 61.1L231.0 65.2L224.9 71.4L216.3 81.9L209.9 91.8L199.0 117.7L194.0 126.6L164.0 169.4L161.2 172.6L142.0 188.0L139.3 191.1L135.6 197.4L124.4 224.0L121.2 229.1L115.5 235.4" class="rd206"/><path d="M112.6 238.5L106.0 245.2L102.9 249.7L101.3 254.4L98.8 267.2L96.3 271.8L68.2 296.2L63.6 302.3L52.6 320.2L46.9 331.3L30.5 374.0L27.6 379.4L12.5 394.5L-0.5 410.8L-7.7 426.1L-9.4 433.7L-9.5 444.4L-5.0 456.1L-4.2 460.5L-4.6 463.9" class="rd206"/><path d="M-4.6 463.9L-7.2 474.1L-6.9 478.8L-5.1 487.6L-5.5 491.4" class="rd206"/><path d="M-5.5 491.4L-6.2 484.8L-8.7 476.0L-8.0 470.6L-4.6 463.9" class="rd206"/><path d="M169.1 194.0L186.8 197.6L190.5 182.3L172.9 177.3Z" class="ll" data-id="①-01"/><path d="M174.9 172.1L192.3 178.0L197.8 163.0L181.1 155.9Z" class="ll" data-id="①-02"/><path d="M185.1 146.4L183.2 151.0L200.0 158.6L207.1 143.2L193.4 136.0Z" class="ll" data-id="①-03"/><path d="M195.9 130.4L195.6 131.6L209.5 138.8L219.1 120.8L206.2 113.5L205.7 116.2L199.6 126.8Z" class="ll" data-id="①-04"/><path d="M214.0 92.8L211.9 97.6L208.5 102.4L207.4 108.5L221.7 116.3L230.1 101.6Z" class="ll" data-id="①-05"/><path d="M227.0 74.0L221.7 82.1L218.0 85.0L216.2 88.3L232.3 97.1L240.9 81.9Z" class="ll" data-id="①-06"/><path d="M245.5 49.7L239.1 62.2L234.1 68.0L230.2 70.2L243.5 77.4L255.7 55.5Z" class="ll" data-id="①-07"/><path d="M265.2 23.4L254.1 34.1L248.1 45.2L258.3 50.9L272.2 27.7Z" class="ll" data-id="①-08"/><path d="M200.0 201.1L201.5 193.6L203.4 189.7L196.5 187.7L193.5 200.1L191.9 202.9L189.1 204.3L185.9 217.6L200.1 220.9Z" class="ll" data-id="①-09"/><path d="M201.3 240.0L200.7 238.0L200.3 228.1L184.6 224.5L183.4 231.9L182.8 243.0L201.3 244.7Z" class="ll" data-id="①-10"/><path d="M77.2 293.5L68.6 304.0L85.3 318.2L94.3 307.2Z" class="ll" data-id="③-01"/><path d="M57.5 316.5L73.4 331.6L83.0 320.6L66.1 306.6Z" class="ll" data-id="③-02"/><path d="M55.3 318.6L51.0 323.2L47.1 330.0L61.2 344.1L71.4 333.8Z" class="ll" data-id="③-03"/><path d="M37.0 351.8L45.3 360.2L59.0 346.2L45.5 332.8L42.8 337.6Z" class="ll" data-id="③-04"/><path d="M27.8 396.8L34.0 405.4L41.4 411.9L52.2 397.0L48.5 394.2L43.7 387.8Z" class="ll" data-id="③-05"/><path d="M57.9 400.5L49.9 417.1L58.7 420.4L68.1 422.7L71.0 404.6L67.3 404.2Z" class="ll" data-id="③-06"/><path d="M77.7 423.5L83.0 423.1L96.0 420.8L91.7 403.0L84.5 404.6L77.8 405.1Z" class="ll" data-id="③-07"/><path d="M102.6 419.2L119.1 414.5L113.2 397.1L98.0 401.5Z" class="ll" data-id="③-08"/><path d="M119.5 394.9L125.7 412.2L133.8 409.2L141.9 405.0L133.4 388.8Z" class="ll" data-id="③-09"/><path d="M139.0 385.9L149.0 401.4L156.6 395.6L163.3 388.0L148.8 377.1L146.7 379.6Z" class="ll" data-id="③-10"/><path d="M168.4 379.2L168.9 378.2L168.9 364.7L171.4 356.8L159.3 352.6L152.2 371.0Z" class="ll" data-id="③-11"/><path d="M184.2 343.6L186.4 341.5L173.0 329.2L166.3 337.4L163.4 341.9L161.3 346.7L175.2 351.9L179.2 347.1Z" class="ll" data-id="③-12"/><path d="M179.9 320.0L177.2 324.2L192.1 335.0L197.8 325.2L200.5 317.4L182.9 312.4Z" class="ll" data-id="③-13"/><path d="M183.8 303.2L184.0 305.6L202.3 304.3L201.3 297.7L198.7 291.2L191.2 288.3L185.0 288.1L178.6 295.2L181.8 299.0Z" class="ll" data-id="③-14"/></svg><div id="ppos"></div></div>
+  </div>
+  <div class="lu fade">
+   <div class="sh s3"><h3 translate="no">LAND USE</h3><span><span data-i18n="lu.sub">土地利用の計画</span></span></div>
+   <p style="max-width:46em"><span data-i18n="lu.lead">計画面積は約760,300㎡（23万坪）。販売する区画はそのうち約31%で、半分以上を保全林として残します。</span></p>
+   <div class="lubar" aria-hidden="true"><i class="u1" style="flex:52.2"></i><i class="u2" style="flex:31.3"></i><i class="u3" style="flex:10.4"></i><i class="u4" style="flex:6.1"></i></div>
+   <dl class="lul"><div><dt><i class="u1"></i><span data-i18n="lu.f">保全林</span></dt><dd><b>52.2<small>%</small></b><span translate="no">396,700㎡</span></dd></div><div><dt><i class="u2"></i><span data-i18n="lu.l">24の邸宅地</span></dt><dd><b>31.3<small>%</small></b><span translate="no">238,000㎡</span></dd></div><div><dt><i class="u3"></i><span data-i18n="lu.r">道路・インフラ</span></dt><dd><b>10.4<small>%</small></b><span translate="no">79,300㎡</span></dd></div><div><dt><i class="u4"></i><span data-i18n="lu.c">共用クラブ・施設</span></dt><dd><b>6.1<small>%</small></b><span translate="no">46,300㎡</span></dd></div></dl>
+   <p class="note"><span data-i18n="lu.note">計画段階の面積です。測量などにより変わることがあります。</span></p>
   </div>
  </div>
 </section>
@@ -652,7 +704,7 @@ footer nav a{font-size:12px}
   <div class="sh fade"><h2 translate="no">OUTLINE</h2><span><span data-i18n="out.sub">物件概要</span></span></div>
   <table class="outline fade">
    <tr><th><span data-i18n="l.dt.addr">所在地</span></th><td><span data-i18n="l.addr">沖縄県石垣市字平久保 地内</span></td></tr>
-   <tr><th><span data-i18n="out.stage">計画の状況</span></th><td><span data-i18n="out.stagev">計画段階。③-11〜14は第2期（2029年7月〜2030年12月）の販売予定です</span></td></tr>
+   <tr><th><span data-i18n="out.stage">計画の状況</span></th><td><span data-i18n="out.stagev">計画段階。③-11〜14は第2期（2029年7月〜2030年12月）の販売予定です。許認可や調査の進み方により、時期は変わることがあります</span></td></tr>
    <tr><th><span data-i18n="out.area">販売区域の面積</span></th><td><span data-i18n="out.areav">24区画の合計で約238,000㎡（72,000坪）。敷地内道路・共用エリア・保全林は含みません</span></td></tr>
    <tr><th><span data-i18n="out.lot">区画面積</span></th><td><span data-i18n="out.lotv">1区画 約9,900㎡（3,000坪）※計画上の面積</span></td></tr>
    <tr><th><span data-i18n="out.n">販売区画数</span></th><td><span data-i18n="out.nv">24区画（区画①に10区画、区画③に14区画）</span></td></tr>
@@ -660,6 +712,7 @@ footer nav a{font-size:12px}
    <tr><th><span data-i18n="out.road">道路</span></th><td><span data-i18n="out.roadv">各区画は敷地内道路（計画）に面します。敷地内道路は県道206号線の山側に計画しています</span></td></tr>
    <tr><th><span data-i18n="out.common">共用施設</span></th><td><span data-i18n="out.commonv">区画①に共用エリア、区画③に共用クラブを計画しています</span></td></tr>
    <tr><th><span data-i18n="out.land">地形</span></th><td><span data-i18n="out.landv">傾斜のある区画があります（③-11は東西80mで約24mの高低差）。津波浸水想定・造成・排水は確認中です</span></td></tr>
+   <tr><th><span data-i18n="out.law">法令上の区域</span></th><td><span data-i18n="out.lawv">字平久保は全部または一部が、重要土地等調査法の注視区域に指定されています。区域内では、土地の利用状況が国の調査の対象になります。また、平久保半島の陸と海の多くは西表石垣国立公園の保護地域です。各区画が区域に入るかどうかは確認中です</span></td></tr>
    <tr><th><span data-i18n="out.util">上下水道・電気</span></th><td><span data-i18n="out.utilv">整備計画を進めています。区画ごとの状況は個別にご説明します</span></td></tr>
    <tr><th><span data-i18n="out.bld">建物</span></th><td><span data-i18n="out.bldv">設計・施工はオーダー内容に基づき別途お見積り</span></td></tr>
    <tr><th><span data-i18n="out.cond">建築条件</span></th><td><span data-i18n="out.tbd">公開前に記載</span></td></tr>
@@ -722,27 +775,27 @@ const par=x=>lang==='en'||lang==='ko'?` (${x})`:`（${x}）`;
    販売状況は status を 'open'（販売予定）/ 'hold' / 'sold' に、価格は UNIT の坪単価を変えて更新する */
 const M2=9917,TS=3000;
 const UNIT={a:250000,b:220000,c:220000,d:180000,e:170000,f:150000};
-const NAME={a:'OCEAN VIEW ESTATE',b:'OCEAN VIEW',f:'GRAND PRIVATE ESTATE'};
+const NAME={a:'OCEAN VIEW ESTATE',b:'OCEAN VIEW ESTATE',c:'PANORAMA ESTATE',d:'PRIVATE FOREST ESTATE',e:'NATURE ESTATE',f:'GRAND PRIVATE ESTATE'};
 const lots=[{id:"①-01","z":"1","t":"a","p":"M741 382.5L755.3 426.8L794.3 415.5L783 369.7Z","x":768.3,"y":398.3,"lat":24.57154,"lon":124.30133,"status":"open","sea":190,"road":60,"el":10.2,"w":90},
 {id:"①-02","z":"1","t":"a","p":"M797.2 367.5L806.3 414L846.8 407.3L841.5 360.8Z","x":822.8,"y":387.0,"lat":24.57259,"lon":124.3017,"status":"open","sea":200,"road":20,"el":12.8,"w":90},
 {id:"①-03","z":"1","t":"a","p":"M867.8 357.7L855 359.2L859.5 406.5L903 402.8L901.5 363Z","x":879.0,"y":382.0,"lat":24.57361,"lon":124.30221,"status":"open","sea":210,"road":10,"el":17.6,"w":100},
 {id:"①-04","z":"1","t":"a","p":"M917.2 361.5L914.2 362.3L915.7 402.8L968.3 401.3L968.3 363L961.5 365.3L930 365.3Z","x":941.2,"y":383.1,"lat":24.57468,"lon":124.3029,"status":"open","sea":230,"road":10,"el":20.9,"w":120},
-{id:"①-05","z":"1","t":"b","p":"M1024.5 354L1011 355.5L996 354L981 359.2L981.8 401.3L1025.3 401.3Z","x":1003.4,"y":378.3,"lat":24.57581,"lon":124.30348,"status":"open","sea":260},
-{id:"①-06","z":"1","t":"b","p":"M1083 359.2L1058.3 357.7L1047 353.2L1037.2 353.2L1038 400.5L1083 400.5Z","x":1059.7,"y":378.5,"lat":24.57678,"lon":124.30409,"status":"open","sea":250},
-{id:"①-07","z":"1","t":"b","p":"M1161 369.8L1125 371.3L1105.5 367.5L1095.7 361.5L1096.5 400.5L1161 399.8Z","x":1127.5,"y":384.6,"lat":24.5779,"lon":124.30494,"status":"open","sea":270},
-{id:"①-08","z":"1","t":"b","p":"M1245 380.3L1206.8 369L1174.5 369.7L1174.5 399.8L1244.3 401.3Z","x":1207.6,"y":386.1,"lat":24.57927,"lon":124.30583,"status":"open","sea":340},
-{id:"①-09","z":"1","t":"d","p":"M764.3 460.5L783 454.5L794.3 453.8L789.8 435.7L758.3 444.8L750 444.8L743.3 440.3L709.5 450L720 486Z","x":746.2,"y":456.8,"lat":24.57058,"lon":124.3022,"status":"open","sea":350},
-{id:"①-10","z":"1","t":"d","p":"M678.8 513L682.5 509.3L704.3 495.8L692.3 456L674.3 462.8L648.8 475.5L668.3 519Z","x":677.6,"y":486.1,"lat":24.5691,"lon":124.30201,"status":"open","sea":360},
-{id:"③-01","z":"3","t":"c","p":"M401.3 303.8L366.8 297.7L356.2 353.3L392.3 359.3Z","x":379.1,"y":328.7,"lat":24.56547,"lon":124.29582,"status":"open","sea":290},
-{id:"③-02","z":"3","t":"c","p":"M324.8 288.7L311.3 343.5L348 351L357.8 295.5Z","x":335.3,"y":320.2,"lat":24.5648,"lon":124.29518,"status":"open","sea":320},
-{id:"③-03","z":"3","t":"c","p":"M317.3 286.5L301.5 282.8L281.3 282.8L267.8 332.3L303.8 342Z","x":292.9,"y":310.6,"lat":24.56416,"lon":124.29454,"status":"open","sea":360},
-{id:"③-04","z":"3","t":"c","p":"M219.8 288L211.5 317.3L260.3 330L273 282.8L258.8 282.8Z","x":243.3,"y":304.3,"lat":24.56336,"lon":124.29389,"status":"open","sea":400},
-{id:"③-05","z":"3","t":"e","p":"M107.3 324.8L96 349.5L90.8 374.3L138 379.5L139.5 367.5L147.8 348.8Z","x":118.0,"y":355.9,"lat":24.56068,"lon":124.29352,"status":"open","sea":630},
-{id:"③-06","z":"3","t":"e","p":"M137.3 396.7L90 399.8L93.8 423.8L100.5 447.8L144.8 431.3L141 422.3Z","x":116.1,"y":419.3,"lat":24.56002,"lon":124.2947,"status":"open","sea":750},
-{id:"③-07","z":"3","t":"e","p":"M111 470.3L118.5 481.5L140.3 507.8L174.8 475.5L162 461.3L152.3 447Z","x":143.3,"y":476.0,"lat":24.55993,"lon":124.29607,"status":"open","sea":840},
-{id:"③-08","z":"3","t":"e","p":"M152.3 520.5L183.8 551.3L215.3 516L186 487.5Z","x":184.1,"y":519.0,"lat":24.56021,"lon":124.29732,"status":"open","sea":890},
-{id:"③-09","z":"3","t":"e","p":"M228 527.2L197.2 563.3L214.5 577.5L234 590.3L259.5 550.5Z","x":229.1,"y":558.6,"lat":24.56061,"lon":124.29855,"status":"open","sea":900},
-{id:"③-10","z":"3","t":"e","p":"M273 559.5L251.3 601.5L273.8 611.3L299.3 616.5L305.3 570L297 568.5Z","x":281.4,"y":589.2,"lat":24.56121,"lon":124.2997,"status":"open","sea":880},
+{id:"①-05","z":"1","t":"b","p":"M1024.5 354L1011 355.5L996 354L981 359.2L981.8 401.3L1025.3 401.3Z","x":1003.4,"y":378.3,"lat":24.57581,"lon":124.30348,"status":"open","sea":240},
+{id:"①-06","z":"1","t":"b","p":"M1083 359.2L1058.3 357.7L1047 353.2L1037.2 353.2L1038 400.5L1083 400.5Z","x":1059.7,"y":378.5,"lat":24.57678,"lon":124.30409,"status":"open","sea":240},
+{id:"①-07","z":"1","t":"b","p":"M1161 369.8L1125 371.3L1105.5 367.5L1095.7 361.5L1096.5 400.5L1161 399.8Z","x":1127.5,"y":384.6,"lat":24.5779,"lon":124.30494,"status":"open","sea":260},
+{id:"①-08","z":"1","t":"b","p":"M1245 380.3L1206.8 369L1174.5 369.7L1174.5 399.8L1244.3 401.3Z","x":1207.6,"y":386.1,"lat":24.57927,"lon":124.30583,"status":"open","sea":330,"el":34.2},
+{id:"①-09","z":"1","t":"d","p":"M764.3 460.5L783 454.5L794.3 453.8L789.8 435.7L758.3 444.8L750 444.8L743.3 440.3L709.5 450L720 486Z","x":746.2,"y":456.8,"lat":24.57058,"lon":124.3022,"status":"open","sea":340},
+{id:"①-10","z":"1","t":"d","p":"M678.8 513L682.5 509.3L704.3 495.8L692.3 456L674.3 462.8L648.8 475.5L668.3 519Z","x":677.6,"y":486.1,"lat":24.5691,"lon":124.30201,"status":"open","sea":350},
+{id:"③-01","z":"3","t":"c","p":"M401.3 303.8L366.8 297.7L356.2 353.3L392.3 359.3Z","x":379.1,"y":328.7,"lat":24.56547,"lon":124.29582,"status":"open","sea":270},
+{id:"③-02","z":"3","t":"c","p":"M324.8 288.7L311.3 343.5L348 351L357.8 295.5Z","x":335.3,"y":320.2,"lat":24.5648,"lon":124.29518,"status":"open","sea":310,"el":19.4},
+{id:"③-03","z":"3","t":"c","p":"M317.3 286.5L301.5 282.8L281.3 282.8L267.8 332.3L303.8 342Z","x":292.9,"y":310.6,"lat":24.56416,"lon":124.29454,"status":"open","sea":350},
+{id:"③-04","z":"3","t":"c","p":"M219.8 288L211.5 317.3L260.3 330L273 282.8L258.8 282.8Z","x":243.3,"y":304.3,"lat":24.56336,"lon":124.29389,"status":"open","sea":390},
+{id:"③-05","z":"3","t":"e","p":"M107.3 324.8L96 349.5L90.8 374.3L138 379.5L139.5 367.5L147.8 348.8Z","x":118.0,"y":355.9,"lat":24.56068,"lon":124.29352,"status":"open","sea":620},
+{id:"③-06","z":"3","t":"e","p":"M137.3 396.7L90 399.8L93.8 423.8L100.5 447.8L144.8 431.3L141 422.3Z","x":116.1,"y":419.3,"lat":24.56002,"lon":124.2947,"status":"open","sea":740},
+{id:"③-07","z":"3","t":"e","p":"M111 470.3L118.5 481.5L140.3 507.8L174.8 475.5L162 461.3L152.3 447Z","x":143.3,"y":476.0,"lat":24.55993,"lon":124.29607,"status":"open","sea":830},
+{id:"③-08","z":"3","t":"e","p":"M152.3 520.5L183.8 551.3L215.3 516L186 487.5Z","x":184.1,"y":519.0,"lat":24.56021,"lon":124.29732,"status":"open","sea":880},
+{id:"③-09","z":"3","t":"e","p":"M228 527.2L197.2 563.3L214.5 577.5L234 590.3L259.5 550.5Z","x":229.1,"y":558.6,"lat":24.56061,"lon":124.29855,"status":"open","sea":890},
+{id:"③-10","z":"3","t":"e","p":"M273 559.5L251.3 601.5L273.8 611.3L299.3 616.5L305.3 570L297 568.5Z","x":281.4,"y":589.2,"lat":24.56121,"lon":124.2997,"status":"open","sea":890,"el":33.8},
 {id:"③-11","z":"3","t":"f","p":"M325.5 616.5L328.5 616.5L358.5 599.3L379.5 594.8L373.5 562.5L323.3 570Z","x":348.6,"y":586.1,"lat":24.56241,"lon":124.30036,"status":"open","sea":800,"club":30,"el":24.2,"sl":24},
 {id:"③-12","z":"3","t":"f","p":"M425.3 606.8L432.8 609L443.3 563.3L416.3 558.8L402.8 558L389.3 559.5L395.3 597L411 600Z","x":416.2,"y":580.0,"lat":24.56364,"lon":124.30097,"status":"open","sea":720,"club":160,"el":22.7,"sl":9},
 {id:"③-13","z":"3","t":"f","p":"M472.5 567L459.8 566.3L454.5 613.5L483.8 613.5L504.8 609.8L493.5 564Z","x":478.3,"y":590.8,"lat":24.56461,"lon":124.30185,"status":"open","sea":670,"club":310,"el":25.8,"sl":6},
@@ -807,10 +860,34 @@ ${T(277,511,'map.common','m-w')}${T(1203,441,'map.common','m-w')}
  });
  mark();
 };
+/* 3D 鳥瞰図：画面に近づいたときだけ読み込む */
+let v3=null,v3s='load';
+const v3card=()=>{
+ const l=sel;
+ $('#v3card').innerHTML=`<div class="no" translate="no">${l.id}</div><div class="ty">${NAME[l.t]?`<span translate="no">${NAME[l.t]}</span>`:''}</div><div class="pr">${esc(yen(price(l)))}</div><div class="mt">${esc(am(M2))}<br>${esc(t('pn.sea'))} ${esc(um(l.sea))}</div><button type="button">${esc(t('v.more'))} <span aria-hidden="true">→</span></button>`;
+ $('#v3card button').addEventListener('click',()=>$('#lotpanel').scrollIntoView({block:'start'}));
+};
+const v3text=()=>{$('#v3msg').textContent=v3s==='ok'?'':t('v.'+v3s);if(v3)v3.relabel()};
+const v3btn=n=>$$('#v3ctl [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===n));
+{
+ const add=(src,o)=>new Promise((ok,ng)=>{const e=Object.assign(document.createElement('script'),{onload:ok,onerror:ng},o);e.src=src;document.head.append(e)});
+ const start=async()=>{
+  try{
+   await Promise.all([add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',{integrity:'sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==',crossOrigin:'anonymous'}),add('view3d.js')]);
+   v3=window.initV3($('#v3stage'),$('#v3lab'),{t,sel:()=>sel.id,hit:id=>hit(lots.find(l=>l.id===id)),tier:id=>PR.indexOf(price(lots.find(l=>l.id===id)))+1,pick:id=>pick(id),view:v3btn});
+   v3s='ok';
+  }catch(e){v3s='fail';$('#v3').classList.add('off')}
+  v3text();
+ };
+ const io=new IntersectionObserver(q=>{if(q.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'700px 0px'});
+ io.observe($('#v3stage'));
+ $('#v3ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!v3)return;if(b.dataset.z)v3.zoom(+b.dataset.z);else v3.view(b.dataset.v)});
+}
 const locEls=$$('#loc .ll');
 const mark=()=>{
  lotEls.forEach((e,i)=>{e.classList.toggle('sel',e.dataset.id===sel.id);e.classList.toggle('off',!hit(lots[i]))});
  locEls.forEach(e=>e.classList.toggle('on',e.dataset.id===sel.id));
+ v3card();if(v3)v3.paint();
 };
 
 /* 絞り込み */
@@ -941,7 +1018,7 @@ const setLang=(l,save)=>{
  lang=l;
  const r=document.documentElement;r.lang=TAG[l];r.dataset.lang=l;
  if(FONT[l]&&!document.getElementById('f-'+l)){const k=document.createElement('link');k.id='f-'+l;k.rel='stylesheet';k.href=`https://fonts.googleapis.com/css2?family=${FONT[l]}&display=swap`;document.head.appendChild(k)}
- applyStatic();renderFilters();drawPlan();renderPanel();renderTiers();renderRes();renderPlans();renderFlow();renderFaq();renderForm();
+ applyStatic();renderFilters();drawPlan();renderPanel();renderTiers();renderRes();renderPlans();v3text();renderFlow();renderFaq();renderForm();
  document.title=t('meta.title');$('meta[name=description]').setAttribute('content',t('meta.desc'));
  $$('.langs a').forEach(a=>{a.classList.toggle('on',a.dataset.l===l);a.setAttribute('aria-current',a.dataset.l===l?'true':'false')});
  if(save)try{localStorage.setItem('hkb-lang',l)}catch(_){}
