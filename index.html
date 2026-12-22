@@ -426,6 +426,9 @@ footer nav a{font-size:12px}
 .lul dd{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-variant-numeric:lining-nums}.lul b{font:400 34px/1.2 var(--gar)}.lul b small{font-size:18px;margin-left:2px}.lul dd span{font:16px var(--gar);color:var(--sub)}
 @media(max-width:700px){.lul{grid-template-columns:repeat(2,minmax(0,1fr))}.lubar{height:46px}}
 .lul b,.lul b small,.lul dd span{font-variant-numeric:lining-nums}
+.lot.hold path{stroke-width:3.4}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#send.busy{opacity:.5;cursor:progress}
 </style>
 </head>
 <body>
@@ -598,6 +601,7 @@ footer nav a{font-size:12px}
   <div class="sh"><h2 translate="no">ORDER</h2><span><span data-i18n="o.sub">区画と建築のオーダー・資料請求</span></span></div>
   <p style="max-width:46em;margin:0 0 50px"><span data-i18n="o.p">ご希望の区画と、建てたい邸宅の条件をお知らせください。いただいた内容は建築に必要な情報として整理し、担当者からご連絡します。オーダーの送信は無料で、契約を約束するものではありません。</span></p>
   <form id="of" novalidate>
+   <div class="hp" aria-hidden="true"><label>Website<input id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
    <div class="f full">
     <span class="lbl" id="kindlbl"><span data-i18n="f.kind">お問い合わせの種類</span><em><span data-i18n="req">必須</span></em></span>
     <div class="uses" role="radiogroup" aria-labelledby="kindlbl">
@@ -676,7 +680,7 @@ footer nav a{font-size:12px}
    </div>
    <div class="f full">
     <div class="err" id="err" role="alert"></div>
-    <button class="cta" type="submit">SEND ORDER <span aria-hidden="true">→</span></button>
+    <button class="cta" id="send" type="submit" translate="no">SEND ORDER <span aria-hidden="true">→</span></button>
     <p class="note"><span data-i18n="o.note">現地へは、お客様ご自身で石垣島へお越しいただきます。詳しいご案内は現地でいたします。</span></p>
    </div>
   </form>
@@ -742,6 +746,7 @@ footer nav a{font-size:12px}
 </footer>
 
 <script src="i18n.js"></script>
+<script src="backend.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -852,7 +857,7 @@ ${T(277,511,'map.common','m-w')}${T(1203,441,'map.common','m-w')}
 <g class="m-zone">${T(930,520,'z.1','m-z','start')}<text x="930" y="543" class="m-s" text-anchor="start">${esc(t('ti.n',{n:10}))}</text>${T(610,592,'z.3','m-z','start')}<text x="610" y="615" class="m-s" text-anchor="start">${esc(t('ti.n',{n:14}))}</text></g>
 <g class="m-key" transform="translate(-118 0)"><path d="M1395.8 176.3 1368.8 205.5 1369.5 191.3 1356.8 185.3Z"/><text x="1406" y="172" class="m-s" text-anchor="middle">${esc(t('map.north'))}</text></g>
 <g class="m-key"><path class="b" d="M1200 612v8h90v-8"/><text x="1200" y="604" class="m-s" text-anchor="start">200 m</text></g>
-<g id="lots">${lots.map(l=>`<g class="lot ${lv(l)}${l.status==='sold'?' sold':''}" data-id="${l.id}" tabindex="0" role="button" aria-label="${esc(`${l.id} ${typeLine(l)} ${am(M2)} ${yen(price(l))}`)}"><path d="${l.p}"/><text x="${l.x}" y="${l.y+(HAS(l.id)?4:6)}" text-anchor="middle">${l.id.slice(2)}</text>${HAS(l.id)?`<line x1="${l.x-9}" x2="${l.x+9}" y1="${l.y+9}" y2="${l.y+9}"/>`:''}</g>`).join('')}</g>`;
+<g id="lots">${lots.map(l=>`<g class="lot ${lv(l)}${l.status==='open'?'':' '+l.status}" data-id="${l.id}" tabindex="0" role="button" aria-label="${esc(`${l.id} ${typeLine(l)} ${am(M2)} ${yen(price(l))}`)}"><path d="${l.p}"/><text x="${l.x}" y="${l.y+(HAS(l.id)?4:6)}" text-anchor="middle">${l.id.slice(2)}</text>${HAS(l.id)?`<line x1="${l.x-9}" x2="${l.x+9}" y1="${l.y+9}" y2="${l.y+9}"/>`:''}</g>`).join('')}</g>`;
  lotEls=$$('#plan .lot');
  lotEls.forEach(e=>{
   e.addEventListener('click',()=>pick(e.dataset.id,true));
@@ -905,7 +910,7 @@ const media=l=>PHOTO[l.id]?`<img src="img/${PHOTO[l.id]}.jpg" alt="${esc(t('rt.'
 const counts=()=>t('cnt',{n:lots.length,o:lots.filter(l=>l.status==='open').length});
 const renderPanel=()=>{
  const l=sel,has=HAS(l.id);
- $('#avail').textContent=counts();
+ $('#avail').textContent=[...['hold','sold'].filter(k=>lots.some(l=>l.status===k)).map(k=>t('lg.'+k)),counts()].join('　');
  $('#pmedia').innerHTML=`<figure>${media(l)}<figcaption class="note">${esc(PHOTO[l.id]?t('h.note'):has?t('m.note').split(/(?<=[。.])/)[0]:t('pn.shape'))}</figcaption></figure>${has?`<h3>${esc(t('rt.'+l.id))}</h3><p>${esc(t('rp.'+l.id))}</p>`:''}<p>${esc(t('tx.'+l.t))}${'abc'.includes(l.t)?(lang==='en'||lang==='ko'?' ':'')+esc(t('nv')):''}</p>`;
  const R=[['area',am(M2)+par(ats(TS))],['unit',yen(UNIT[l.t])],['sea',um(l.sea)],l.road&&['road',um(l.road)],l.club&&['club',um(l.club)],l.el&&['el',l.el+' m'],l.sl&&['slope',um(l.sl)],l.w&&['width',um(l.w)],['status',t('st.'+l.status)],l.t==='f'&&['when',t('pn.phase2')]].filter(Boolean);
  $('#panel').innerHTML=`<div class="no" translate="no">${l.id}</div><div class="ty">${NAME[l.t]?`<span translate="no">${NAME[l.t]}</span><br>`:''}${esc(t('gp.'+l.t))}</div>
@@ -976,28 +981,49 @@ const of=$('#of');
 const val=id=>$('#'+id).value.trim();
 const txt=id=>{const e=$('#'+id);return e.value?e.options[e.selectedIndex].text:''};
 const lbl=k=>t(k).replace(/<[^>]*>/g,'');
-of.addEventListener('submit',e=>{
+/* オーダーの送信先。backend.js が null の間は送信せず、準備中と伝える */
+const BE=window.HKB_BACKEND||null;
+const rpc=(fn,body)=>fetch(`${BE.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:BE.key,Authorization:'Bearer '+BE.key,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:AbortSignal.timeout?.(20000)}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()});
+const syncLots=()=>BE?rpc('hk_lots_public').then(a=>{let ch=false;a.forEach(x=>{const l=lots.find(y=>y.id===x.id);if(l&&l.status!==x.status){l.status=x.status;ch=true}});if(ch){drawPlan();renderPanel();renderForm()}}).catch(()=>{}):Promise.resolve();
+const ja=k=>I.ja?.[k]??JA[k]??k;
+let cid='';
+const newCid=()=>{cid=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)};
+newCid();
+of.addEventListener('input',newCid);
+of.addEventListener('submit',async e=>{
  e.preventDefault();
- const miss=[];
+ const miss=[],say=m=>{$('#err').textContent=m};
  const kind=(document.querySelector('input[name=kind]:checked')||{}).value||'order';
  if(!val('lot')&&kind==='order')miss.push(lbl('f.lot'));
  if(!val('nm'))miss.push(lbl('f.nm'));
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('em')))miss.push(lbl('f.em'));
  if(!$('#agree').checked)miss.push(t('err.agree'));
- if(miss.length){$('#err').textContent=t('err.tail',{x:miss.join(t('err.join'))});return}
- $('#err').textContent='';
- const d=new Date(),pad=n=>String(n).padStart(2,'0');
- const no=`HKB-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
+ if(miss.length)return say(t('err.tail',{x:miss.join(t('err.join'))}));
+ say('');
+ if(!BE)return say(t('err.prep'));
  const l=lots.find(x=>x.id===val('lot'));
+ const useIdx=$$('#uses input:checked').map(i=>+i.value);
+ const planV=(document.querySelector('#planchips input:checked')||{}).value||'';
+ const pick1=id=>ja('opt.'+id)[+val(id)||0];
+ const order=kind==='order',btn=$('#send');
+ btn.disabled=true;btn.classList.add('busy');
+ let r;
+ try{
+  r=await rpc('hk_create_order',{p:{cid,hp:$('#hp').value,kind,lot:val('lot'),lot2:val('lot2'),shown_price:l?price(l):null,
+   plan:order?planV:'',uses:order?useIdx.map(i=>ja('uses')[i]):[],floor:order?pick1('floor'):'',beds:order?pick1('beds'):'',budget:order?pick1('budget'):'',done_by:order?pick1('when'):'',
+   visit_wish:val('visit'),country:val('country'),contact_lang:val('clang'),name:val('nm'),company:val('co'),email:val('em'),tel:val('tel'),msg:val('msg'),site_lang:lang,agree:$('#agree').checked}});
+ }catch(_){r={ok:false,error:'net'}}
+ btn.disabled=false;btn.classList.remove('busy');
+ if(!r||!r.ok){const k=r&&r.error;if(k==='sold')await syncLots();return say(t(k==='sold'?'err.sold':k==='busy'?'err.busy':'err.net'))}
+ newCid();
  const none=t('v.none'),und=t('v.undecided');
- const uses=$$('#uses input:checked').map(i=>t('uses')[+i.value]).join(t('err.join'))||none;
- const plan=(document.querySelector('#planchips input:checked')||{}).value||none;
+ const uses=useIdx.map(i=>t('uses')[i]).join(t('err.join'))||none;
  const rows=[
-  [t('sum.no'),no],[t('sum.kind'),lbl('k.'+kind)],[t('sum.date'),d.toLocaleDateString(LOC[lang],{year:'numeric',month:'long',day:'numeric'})],
+  [t('sum.no'),r.ref],[t('sum.kind'),lbl('k.'+kind)],[t('sum.date'),new Date().toLocaleDateString(LOC[lang],{year:'numeric',month:'long',day:'numeric'})],
   [lbl('f.lot'),l?`${l.id}`+par(`${typeLine(l)} · ${am(M2)} / ${ats(TS)} · ${yen(price(l))} · ${l.lat}, ${l.lon}`):(val('lot')?t('lot.undecided'):none)],
-  [lbl('f.lot2'),val('lot2')||none],[lbl('f.plan'),plan],[lbl('f.uses'),uses],
+  ...(order?[[lbl('f.lot2'),val('lot2')||none],[lbl('f.plan'),planV||none],[lbl('f.uses'),uses],
   [lbl('f.floor'),val('floor')?txt('floor'):und],[lbl('f.beds'),val('beds')?txt('beds'):und],[lbl('f.budget'),val('budget')?txt('budget'):und],
-  [lbl('f.when'),val('when')?txt('when'):und],[lbl('f.visit'),val('visit')||und],[lbl('f.country'),val('country')||none],[lbl('f.clang'),txt('clang')],
+  [lbl('f.when'),val('when')?txt('when'):und]]:[]),[lbl('f.visit'),val('visit')||und],[lbl('f.country'),val('country')||none],[lbl('f.clang'),txt('clang')],
   [lbl('f.nm'),val('nm')],[lbl('f.co'),val('co')||'—'],[lbl('f.em'),val('em')],[lbl('f.tel'),val('tel')||'—'],[lbl('f.msg'),val('msg')||'—']
  ];
  const sep=lang==='en'||lang==='ko'?': ':'：';$('#sum').textContent=rows.map(r=>r[0]+sep+r[1]).join('\n');
@@ -1030,6 +1056,7 @@ let first=location.hash.slice(1);
 if(!LANGS.includes(first)){try{first=localStorage.getItem('hkb-lang')}catch(_){first=null}}
 if(!LANGS.includes(first))first=fromBrowser();
 setLang(first,false);
+syncLots();
 watch();
 }
 </script>

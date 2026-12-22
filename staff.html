@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オーダー管理 HIRAKUBO PRIVATE ESTATES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f4f2,#0e0e0e);--card:light-dark(#fff,#181818);--ink:light-dark(#141414,#ececec);--sub:light-dark(#5f5f5c,#a3a3a0);
+--line:light-dark(#dededa,#303030);--pale:light-dark(#f7f7f5,#202020);--warn:light-dark(#a3301f,#ff9c8c);
+--s-new:light-dark(#141414,#f2f2f2);--s-contacted:light-dark(#3f6a7c,#8fbccd);--s-visit:light-dark(#86651c,#dcbc74);--s-talk:light-dark(#7b4a63,#d8a5bf);--s-won:light-dark(#3c6b45,#93c69c);--s-lost:light-dark(#8b8b88,#7c7c7a);
+--p1:light-dark(#aba596,#6b6555);--p2:light-dark(#c8c1b5,#575147);--p3:light-dark(#d9d5ca,#45413a);--p4:light-dark(#e9e7de,#35332e);--p5:light-dark(#fbfaf6,#262523);
+--sea:light-dark(#dfe7ea,#13232a);--for:light-dark(#dfe2d6,#1d241b);
+--tr:"Cinzel",serif;--num:"Cormorant Garamond","Shippori Mincho",serif;--min:"Shippori Mincho","Hiragino Mincho ProN",serif;
+--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 var(--sans);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;font-weight:600}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--s-contacted);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--card);padding:0 16px;height:40px;border-radius:2px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+input,select,textarea{border:1px solid var(--line);background:var(--card);border-radius:2px;padding:0 12px;height:40px;width:100%}
+textarea{height:auto;padding:10px 12px;line-height:1.7;resize:vertical}
+.logo b{display:block;font:500 17px/1.2 var(--tr);letter-spacing:.3em}
+.logo small{display:block;font-size:11px;letter-spacing:.12em;color:var(--sub);margin-top:3px}
+
+/* ログイン */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px 18px}
+.login form{width:min(400px,100%);background:var(--card);border:1px solid var(--line);padding:42px clamp(22px,6vw,40px) 34px}
+.login .logo{text-align:center;margin-bottom:30px}.login .logo b{font-size:21px}
+.login h1{font:600 16px var(--min);letter-spacing:.14em;text-align:center;margin-bottom:22px}
+.login label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:16px}
+.login label input{margin-top:5px;height:46px;color:var(--ink);font-size:16px}
+.login .keep{display:flex;align-items:center;gap:9px;color:var(--ink)}.login .keep input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--ink)}
+.login .btn{width:100%;height:48px;letter-spacing:.16em}
+.login .lk{display:block;width:100%;background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-size:12.5px;color:var(--sub);margin-top:16px;padding:8px}
+.msg{background:var(--pale);border-left:3px solid var(--warn);padding:10px 14px;font-size:13px;margin:0 0 18px}
+
+/* 上部 */
+.demo{background:var(--ink);color:var(--card);font-size:12.5px;text-align:center;padding:8px 16px}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .in{max-width:1280px;margin:0 auto;padding:14px clamp(14px,3vw,32px);display:flex;align-items:center;gap:clamp(16px,4vw,54px)}
+.tabs{display:flex;gap:4px;align-self:stretch;margin:-14px 0}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-top:2px solid transparent;padding:0 16px;color:var(--sub);letter-spacing:.06em}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.me{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px;text-align:right;line-height:1.45}
+.me small{display:block;color:var(--sub)}
+main{max-width:1280px;margin:0 auto;padding:26px clamp(14px,3vw,32px) 90px}
+
+/* 数字 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:26px}
+.stat{background:var(--card);border:0;text-align:left;padding:16px 20px 14px}
+.stat:hover,.stat[aria-pressed=true]{background:var(--pale)}
+.stat span{display:block;font-size:12.5px;color:var(--sub)}
+.stat b{font:600 36px/1.1 var(--num);font-variant-numeric:lining-nums}
+.stat small{color:var(--sub);font-size:12px;margin-left:8px}
+.stat.hot b{color:var(--warn)}
+
+/* 絞り込み */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--card);height:36px;padding:0 13px;border-radius:18px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chips i{font-style:normal;opacity:.65;margin-left:5px;font-variant-numeric:tabular-nums}
+.bar select{width:auto;padding-right:8px}.bar input[type=search]{width:min(260px,100%)}
+.bar .chips{width:100%}.bar .sp{flex:1}
+
+/* 一覧 */
+.list{border:1px solid var(--line);background:var(--card)}
+.row,.lh{display:grid;grid-template-columns:104px minmax(150px,1.35fr) minmax(170px,1.5fr) minmax(130px,1fr) 118px 92px;gap:16px;align-items:center;padding:13px 20px}
+.lh{font-size:12px;color:var(--sub);border-bottom:1px solid var(--line);padding-block:9px}
+.row{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+.row:last-child{border-bottom:0}.row:hover{background:var(--pale)}
+.row.new{box-shadow:inset 3px 0 var(--ink)}
+.row b{font-weight:600;font-size:14.5px;display:block;overflow-wrap:anywhere}
+.row small{display:block;color:var(--sub);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.row .lots{font:600 19px/1.25 var(--num);font-variant-numeric:lining-nums}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.empty{padding:60px 20px;text-align:center;color:var(--sub)}
+
+/* 詳細 */
+.scrim{position:fixed;inset:0;background:#0007;z-index:20}
+.dr{position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:var(--card);z-index:21;overflow:auto;overscroll-behavior:contain;box-shadow:-10px 0 40px #0003}
+.dr header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:18px clamp(18px,4vw,28px);display:flex;gap:14px;align-items:flex-start;z-index:2}
+.dr header>div{flex:1}.dr header small{color:var(--sub);font-size:12px}
+.dr h2{font:600 21px/1.4 var(--min);overflow-wrap:anywhere}
+.x{width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;margin:-6px -10px 0 0}
+.db{padding:4px clamp(18px,4vw,28px) 50px}
+.sec{font-size:12.5px;color:var(--sub);letter-spacing:.06em;margin:26px 0 9px;padding-top:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid var(--line);background:var(--card);min-height:42px;font-size:13px;border-radius:2px;display:flex;align-items:center;justify-content:center;gap:7px}
+.seg button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.seg button:hover:not(:disabled){border-color:var(--ink)}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two label{font-size:12.5px;color:var(--sub)}.two input,.two select{margin-top:4px;color:var(--ink)}
+.kv{margin:0;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.kv dt{color:var(--sub);font-size:12.5px}.kv dd{margin:0;overflow-wrap:anywhere}
+.ct{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ct .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:13px}
+.say{background:var(--pale);padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.tl{list-style:none;margin:14px 0 0;padding:0}
+.tl li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.tl small{color:var(--sub);font-size:12px;display:block}.tl .n{white-space:pre-wrap}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.lotl{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:10px 14px;margin-top:8px}.lotl b{font:600 21px var(--num);font-variant-numeric:lining-nums}.lotl span:nth-of-type(1){flex:1;font-size:12.5px;color:var(--sub);line-height:1.5}
+
+/* 区画 */
+.lotv{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.pl{background:var(--card);border:1px solid var(--line);overflow-x:auto}
+.pl svg{display:block;width:100%;min-width:760px;height:auto}
+.m-sea{fill:var(--sea)}.m-land{fill:var(--pale)}.m-z2{fill:light-dark(#ecebe6,#1b1b1a)}.m-for{fill:var(--for)}.m-road{fill:none;stroke:light-dark(#8d8d8b,#5c5c5a);stroke-width:12;stroke-linejoin:round}.m-in{fill:none;stroke:light-dark(#fff,#3c3c3a);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.m-com{fill:light-dark(#8c9a95,#46544f)}
+.pl text{font-family:var(--sans);fill:var(--sub);font-size:12px}.pl .z{font:600 22px var(--min);fill:var(--ink)}
+.lot{cursor:pointer}.lot path{stroke:var(--ink);stroke-width:1.1}.lot:hover path{stroke-width:2.6}.lot:focus{outline:none}.lot:focus-visible path{stroke-width:4}
+.lot .no{font:600 17px var(--num);fill:var(--ink);font-variant-numeric:lining-nums}
+.lot.hold path{stroke-width:3;stroke:var(--s-talk)}.lot.sold path{fill:url(#hat)}
+.lot.sel path{fill:var(--ink)}.lot.sel .no{fill:var(--card)}
+.lot circle{fill:var(--warn)}.lot .ct2{fill:light-dark(#fff,#111);font:600 11.5px var(--sans)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--sub);padding:12px 16px;border-top:1px solid var(--line);position:sticky;left:0}
+.key i{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-3px;border:1px solid var(--ink)}
+.lp{background:var(--card);border:1px solid var(--line);padding:22px 22px 26px}
+.lp h2{font:600 34px/1.2 var(--num);font-variant-numeric:lining-nums}.lp h2+p{font:12px var(--tr);letter-spacing:.1em;color:var(--sub);margin:2px 0 10px}
+.lp .pr{font:600 24px var(--num);font-variant-numeric:lining-nums;margin:0 0 4px}
+.lp .seg{grid-template-columns:repeat(3,1fr)}
+.lo{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0}.lo:hover b{text-decoration:underline;text-underline-offset:4px}.lo small{color:var(--sub);display:block;font-size:12px}
+
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:26px 28px;width:min(420px,90vw)}dialog::backdrop{background:#0008}dialog p{margin:0 0 22px;line-height:1.8}dialog form{display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 24px;z-index:40;max-width:min(92vw,560px);font-size:13.5px}
+.toast.err{background:var(--warn);color:light-dark(#fff,#111)}
+
+@media(max-width:1000px){.lotv{grid-template-columns:1fr}.row,.lh{grid-template-columns:100px 1.3fr 1.4fr 1fr 84px}.row>:nth-child(5),.lh>:nth-child(5){display:none}}
+@media(max-width:720px){
+ .top .in{flex-wrap:wrap;gap:0 14px;padding-bottom:0}.tabs{order:3;width:100%;margin:8px 0 0}.tabs button{flex:1;height:44px}
+ .me span{display:none}
+ main{padding-top:18px}
+ .stats{grid-template-columns:1fr 1fr}.stat{padding:12px 16px 10px}.stat b{font-size:30px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;width:calc(100% + 28px);scrollbar-width:none}.chips button{flex:none;height:40px}
+ .bar input[type=search]{flex:1 1 100%;order:3}.bar .sp{display:none}.bar select{flex:1;padding-left:10px}.bar .btn{height:44px;padding:0 13px}.bar input,.bar select{height:44px}
+ .lh{display:none}
+ .row{grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px}
+ .row>:nth-child(1){order:1}.row>:nth-child(6){order:2;text-align:right}.row>:nth-child(2){order:3;grid-column:1/-1}.row>:nth-child(3){order:4;grid-column:1/-1}.row>:nth-child(4){order:5;grid-column:1/-1}
+ .seg{grid-template-columns:1fr 1fr}.kv div{grid-template-columns:104px 1fr}
+ input,select,textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){.dr{animation:in .22s ease-out}@keyframes in{from{transform:translateX(30px);opacity:0}}}
+@media print{.top,.bar,.stats,.scrim{display:none}.dr{position:static;width:auto;box-shadow:none}}
+</style>
+<script src="backend.js"></script>
+</head>
+<body>
+
+<div class="login" id="vLogin" hidden>
+ <form id="fLogin">
+  <div class="logo"><b>HIRAKUBO</b><small>PRIVATE ESTATES</small></div>
+  <h1>オーダー管理</h1>
+  <p class="msg" id="lMsg" role="alert" hidden></p>
+  <label>メールアドレス<input id="lMail" type="email" autocomplete="username" required></label>
+  <label>パスワード<input id="lPass" type="password" autocomplete="current-password" required></label>
+  <label class="keep"><input type="checkbox" id="lKeep">この端末でログインしたままにする</label>
+  <button class="btn pri" id="lBtn">ログイン</button>
+  <button type="button" class="lk" id="lForgot">パスワードを忘れた・初めて設定する</button>
+ </form>
+ <form id="fPass" hidden>
+  <div class="logo"><b>HIRAKUBO</b><small>PRIVATE ESTATES</small></div>
+  <h1>パスワードの設定</h1>
+  <p class="note" id="pWho" style="text-align:center;margin:-10px 0 18px"></p>
+  <p class="msg" id="pMsg" role="alert" hidden></p>
+  <label>新しいパスワード（10文字以上）<input id="pNew" type="password" autocomplete="new-password" minlength="10" required></label>
+  <label>もう一度<input id="pNew2" type="password" autocomplete="new-password" required></label>
+  <button class="btn pri" id="pBtn">設定してログイン</button>
+ </form>
+</div>
+
+<div id="vApp" hidden>
+ <div class="demo" id="demoBar" hidden>デモ表示です。お名前や注文はすべて架空で、変更は保存されません。</div>
+ <div class="top"><div class="in">
+  <div class="logo"><b>HIRAKUBO</b><small>オーダー管理</small></div>
+  <div class="tabs" role="tablist">
+   <button role="tab" data-v="list" aria-selected="true">オーダー</button>
+   <button role="tab" data-v="lots" aria-selected="false">区画</button>
+  </div>
+  <div class="me"><span><b id="who"></b><small id="org"></small></span><button class="btn" id="bOut">ログアウト</button></div>
+ </div></div>
+ <main>
+  <section id="vList">
+   <div class="stats" id="stats"></div>
+   <div class="bar">
+    <div class="chips" id="fSt"></div>
+    <select id="fKind" aria-label="種類"><option value="">すべての種類</option><option value="order">オーダー</option><option value="doc">資料請求</option><option value="q">ご質問</option></select>
+    <input type="search" id="fQ" placeholder="名前・区画・番号などで検索" aria-label="検索">
+    <span class="sp"></span>
+    <button class="btn" id="bRel">更新</button>
+    <button class="btn" id="bCsv">Excel用に保存</button>
+   </div>
+   <div class="list"><div class="lh"><span>状態</span><span>お客様</span><span>希望の区画と建築</span><span>建築のご予算・見学</span><span>担当</span><span>受付</span></div><div id="rows"></div></div>
+   <p class="note" id="upd"></p>
+  </section>
+  <section id="vLots" hidden>
+   <div class="lotv">
+    <div><div class="pl"><svg id="plan" viewBox="20 140 1300 500" role="group" aria-label="24区画の割付図"></svg><div class="key" id="key"></div></div><p class="note">検討図で、測量図ではありません。区画を押すと、販売状況の変更と、その区画へのオーダーの確認ができます。</p></div>
+    <div class="lp" id="lp" aria-live="polite"></div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dName" hidden></aside>
+<dialog id="ask"><p id="askT"></p><form method="dialog"><button class="btn" value="">やめる</button><button class="btn pri" value="ok" id="askOk"></button></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(()=>{'use strict';
+const CFG=window.HKB_BACKEND||null,DEMO=!CFG;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={new:'未対応',contacted:'連絡済み',visit:'見学予定',talk:'商談中',won:'成約',lost:'見送り'};
+const LS={open:'販売予定',hold:'商談中',sold:'成約済'};
+const LC={open:'var(--p2)',hold:'var(--s-talk)',sold:'var(--s-won)'};
+const KIND={order:'オーダー',doc:'資料請求',q:'ご質問'};
+const LANG={ja:'日本語',en:'英語',"zh-cn":'中国語（簡体字）',"zh-tw":'中国語（繁体字）',ko:'韓国語'};
+const PLAN={'LOT PROPOSAL':'区画ごとの提案','PAVILION':'PAVILION（1寝室）','COURTYARD':'COURTYARD（2寝室）','GRAND VILLA':'GRAND VILLA（3寝室）','BESPOKE':'自由設計'};const planOf=r=>PLAN[r.plan]||r.plan;
+const UNIT={a:250000,b:220000,c:220000,d:180000,e:170000,f:150000},TS=3000;
+const NAME={a:'OCEAN VIEW ESTATE',b:'OCEAN VIEW ESTATE',c:'PANORAMA ESTATE',d:'PRIVATE FOREST ESTATE',e:'NATURE ESTATE',f:'GRAND PRIVATE ESTATE'};
+const LOTS=[{"id":"①-01","t":"a","p":"M741 382.5L755.3 426.8L794.3 415.5L783 369.7Z","x":768.3,"y":398.3,"sea":190},{"id":"①-02","t":"a","p":"M797.2 367.5L806.3 414L846.8 407.3L841.5 360.8Z","x":822.8,"y":387.0,"sea":200},{"id":"①-03","t":"a","p":"M867.8 357.7L855 359.2L859.5 406.5L903 402.8L901.5 363Z","x":879.0,"y":382.0,"sea":210},{"id":"①-04","t":"a","p":"M917.2 361.5L914.2 362.3L915.7 402.8L968.3 401.3L968.3 363L961.5 365.3L930 365.3Z","x":941.2,"y":383.1,"sea":230},{"id":"①-05","t":"b","p":"M1024.5 354L1011 355.5L996 354L981 359.2L981.8 401.3L1025.3 401.3Z","x":1003.4,"y":378.3,"sea":240},{"id":"①-06","t":"b","p":"M1083 359.2L1058.3 357.7L1047 353.2L1037.2 353.2L1038 400.5L1083 400.5Z","x":1059.7,"y":378.5,"sea":240},{"id":"①-07","t":"b","p":"M1161 369.8L1125 371.3L1105.5 367.5L1095.7 361.5L1096.5 400.5L1161 399.8Z","x":1127.5,"y":384.6,"sea":260},{"id":"①-08","t":"b","p":"M1245 380.3L1206.8 369L1174.5 369.7L1174.5 399.8L1244.3 401.3Z","x":1207.6,"y":386.1,"sea":330},{"id":"①-09","t":"d","p":"M764.3 460.5L783 454.5L794.3 453.8L789.8 435.7L758.3 444.8L750 444.8L743.3 440.3L709.5 450L720 486Z","x":746.2,"y":456.8,"sea":340},{"id":"①-10","t":"d","p":"M678.8 513L682.5 509.3L704.3 495.8L692.3 456L674.3 462.8L648.8 475.5L668.3 519Z","x":677.6,"y":486.1,"sea":350},{"id":"③-01","t":"c","p":"M401.3 303.8L366.8 297.7L356.2 353.3L392.3 359.3Z","x":379.1,"y":328.7,"sea":270},{"id":"③-02","t":"c","p":"M324.8 288.7L311.3 343.5L348 351L357.8 295.5Z","x":335.3,"y":320.2,"sea":310},{"id":"③-03","t":"c","p":"M317.3 286.5L301.5 282.8L281.3 282.8L267.8 332.3L303.8 342Z","x":292.9,"y":310.6,"sea":350},{"id":"③-04","t":"c","p":"M219.8 288L211.5 317.3L260.3 330L273 282.8L258.8 282.8Z","x":243.3,"y":304.3,"sea":390},{"id":"③-05","t":"e","p":"M107.3 324.8L96 349.5L90.8 374.3L138 379.5L139.5 367.5L147.8 348.8Z","x":118.0,"y":355.9,"sea":620},{"id":"③-06","t":"e","p":"M137.3 396.7L90 399.8L93.8 423.8L100.5 447.8L144.8 431.3L141 422.3Z","x":116.1,"y":419.3,"sea":740},{"id":"③-07","t":"e","p":"M111 470.3L118.5 481.5L140.3 507.8L174.8 475.5L162 461.3L152.3 447Z","x":143.3,"y":476.0,"sea":830},{"id":"③-08","t":"e","p":"M152.3 520.5L183.8 551.3L215.3 516L186 487.5Z","x":184.1,"y":519.0,"sea":880},{"id":"③-09","t":"e","p":"M228 527.2L197.2 563.3L214.5 577.5L234 590.3L259.5 550.5Z","x":229.1,"y":558.6,"sea":890},{"id":"③-10","t":"e","p":"M273 559.5L251.3 601.5L273.8 611.3L299.3 616.5L305.3 570L297 568.5Z","x":281.4,"y":589.2,"sea":890},{"id":"③-11","t":"f","p":"M325.5 616.5L328.5 616.5L358.5 599.3L379.5 594.8L373.5 562.5L323.3 570Z","x":348.6,"y":586.1,"sea":800},{"id":"③-12","t":"f","p":"M425.3 606.8L432.8 609L443.3 563.3L416.3 558.8L402.8 558L389.3 559.5L395.3 597L411 600Z","x":416.2,"y":580.0,"sea":720},{"id":"③-13","t":"f","p":"M472.5 567L459.8 566.3L454.5 613.5L483.8 613.5L504.8 609.8L493.5 564Z","x":478.3,"y":590.8,"sea":670},{"id":"③-14","t":"f","p":"M515.3 554.3L510 558L536.3 597L549.8 586.5L561 572.3L558 552L550.5 537.7L526.5 532.5L522 544.5Z","x":537.8,"y":562.4,"sea":570}];
+const MAP={"land":"M1440 251.2L1425 246L1413 245.2L1399.5 241.5L1380 226.5L1343.2 226.5L1296 214.5L1276.5 215.2L1254.8 207L1230.8 210.8L1210.5 209.2L1200.8 206.2L1190.2 197.2L1182.8 195.8L1141.5 216L1110 216.8L1093.5 231.8L1077.8 237.8L1058.2 236.2L1047 240.8L1036.5 241.5L1017.8 234.8L1003.5 235.5L980.2 231.8L945.8 244.5L924.8 246L912.8 249.8L898.5 249L879.8 256.5L839.2 254.2L821.2 257.2L806.2 263.2L786 261.8L780 264.8L771 276.8L759 282L748.5 282L732.8 278.2L717 281.2L699 279L685.5 285L670.5 286.5L656.2 296.2L643.5 298.5L618.8 290.2L464.2 201L440.2 182.2L416.2 147L385.5 135L0 135L0 645L1440 645Z","z2":"M237 165L223.5 170.2L191.2 162L171 174L174 182.2L167.2 188.2L166.5 198.8L158.2 206.2L157.5 212.2L141 227.2L139.5 271.5L144 288L202.5 279L212.2 282L228 276.8L235.5 279L263.2 271.5L288 271.5L294.8 276L333.8 274.5L385.5 286.5L455.2 313.5L518.2 295.5L507 273L474.8 253.5L450.8 225.8L408.8 204L393.8 174.8L375.8 153.8L345.8 135L246.8 135Z","f1":"M537.8 411L534.8 420L548.2 481.5L555 492.8L604.5 556.5L639.8 566.2L651.8 560.2L685.5 512.2L765.8 465L783.8 459L897 450.8L975.8 438.8L1068.8 450L1113 445.5L1170.8 456L1207.5 470.2L1234.5 465L1250.2 469.5L1279.5 485.2L1287.8 481.5L1292.2 469.5L1299 418.5L1293 405.8L1244.2 375L1206.8 363.8L1125.8 366.8L1107 363.8L1085.2 354.8L1059.8 353.2L1047.8 349.5L1029 347.2L1011 351L996 348.8L960.8 360.8L930.8 360.8L917.2 357L906 358.5L835.5 348.8L813 348.8L790.5 342L773.2 342.8L707.2 320.2L700.5 323.2L690 338.2L685.5 376.5L696 399.8L696 407.2L681 434.2L661.5 446.2L648 451.5L634.5 450L616.5 455.2L611.2 451.5L600 430.5L595.5 426L569.2 423L546 408Z","f3":"M298.5 624L329.2 621L360 603.8L378 599.2L410.2 604.5L468.8 634.5L474 633.8L499.5 617.2L510.8 613.5L556.5 617.2L565.5 612.8L567 606L564 594.8L566.2 581.2L561.8 550.5L549 526.5L537.8 492.8L534 468L528 456.8L528 441.8L521.2 432.8L511.5 432.8L499.5 448.5L486.8 451.5L450 477.8L429 484.5L421.5 480.8L404.2 459L354.8 443.2L345.8 446.2L339 459L332.2 463.5L311.2 460.5L272.2 429L259.5 411.8L260.2 404.2L266.2 399.8L280.5 402.8L292.5 398.2L315.8 398.2L330.8 407.2L342.8 409.5L352.5 419.2L359.2 421.5L387 408.8L393.8 401.2L400.5 399.8L407.2 403.5L428.2 429L434.2 430.5L452.2 426.8L471.8 414L494.2 380.2L497.2 339.8L485.2 318.8L480 317.2L462.8 320.2L343.5 278.2L258 278.2L152.2 293.2L137.2 288L120 295.5L69 287.2L60.8 295.5L64.5 305.2L75 313.5L82.5 325.5L84 339.8L77.2 366L43.5 405.8L42.8 449.2L48 456L76.5 471.8L111.8 524.2L141 554.2L175.5 567L192 577.5L222.8 633L239.2 645L268.5 645Z","road":"M0 292.5L22.5 291L60.8 292.5L72 291.8L107.2 296.2L120 297L133.5 294L150.8 294.8L171 293.2L227.2 286.5L262.5 282.8L284.2 282L314.2 282L331.5 283.5L359.2 288L386.2 296.2L419.2 303L455.2 309.8L481.5 312.8L527.2 315.8L644.2 318.8L688.5 322.5L717 327.8L753 338.2L788.2 346.5L818.2 351.8L860.2 356.2L911.2 360L951 361.5L968.2 360.8L1001.2 354L1028.2 352.5L1065.8 355.5L1083 358.5L1103.2 363.8L1111.5 365.2L1173 363L1191 363.8L1223.2 366.8L1332.8 399.8L1354.5 405L1378.5 408.8L1395.8 409.5L1415.2 408L1440 402L1440 389.2L1413.8 396L1395 397.5L1380 396.8L1356.8 393L1309.5 381L1238.2 358.5L1225.5 354.8L1212.8 353.2L1173 351L1112.2 353.2L1105.5 352.5L1086 347.2L1068 343.5L1047.8 341.2L1028.2 340.5L999.8 342L966.8 348.8L951 349.5L912 348L861.8 344.2L819.8 339.8L790.5 335.2L756 327L720 316.5L690.8 310.5L645 306.8L528 303.8L483 300.8L457.5 297.8L421.5 291.8L388.5 284.2L362.2 276.8L332.2 271.5L314.2 270L284.2 270L261.8 270.8L225.8 274.5L170.2 281.2L150 282.8L132.8 282L119.2 285L72 279.8L60.8 280.5L22.5 279L0 280.5Z","r1":"M1266 411.8L1269 411L1271.2 408L1269.8 404.2L1267.5 402.8L1208.2 400.5L978 401.2L900.8 403.5L853.5 406.5L826.5 410.2L809.2 413.2L777.8 420.8L691.5 447L669 455.2L642.8 468L630.8 472.5L611.2 476.2L574.5 474.8L571.5 476.2L570.8 479.2L572.2 482.2L575.2 483L605.2 485.2L626.2 483L646.5 477L672.8 463.5L694.5 455.2L780.8 429L810.8 422.2L828 419.2L855 415.5L901.5 412.5L978 410.2L1166.2 409.5L1208.2 409.5Z","r3a":"M185.2 310.5L182.2 311.2L180 313.5L180.8 317.2L183 319.5L294.8 349.5L348.8 360.8L405.8 370.5L446.2 375L486.8 373.5L489 372.8L490.5 370.5L489.8 366.8L486.8 364.5L458.2 366L435 365.2L350.2 351.8L297 340.5Z","r3":"M187.5 317.2L189 314.2L187.5 311.2L184.5 309.8L181.5 311.2L155.2 338.2L150 345L142.5 359.2L138 375.8L137.2 384.8L138 403.5L139.5 412.5L141.8 421.5L147.8 438L151.5 446.2L162 461.2L179.2 480.8L219 519L253.5 546.8L274.5 560.2L289.5 565.5L304.5 569.2L320.2 570L328.5 569.2L392.2 558.8L411 558L424.5 558.8L451.5 564.8L465 566.2L480 566.2L492.8 564L504.8 560.2L514.5 554.2L519 549L522.8 543.8L525.8 533.2L529.5 507L528 504.8L525 503.2L522 504L520.5 506.2L517.5 531.8L514.5 540L512.2 543.8L509.2 546.8L501 552L490.5 555L478.5 557.2L465.8 557.2L453 555.8L426 549.8L411 549L390.8 549.8L327 561L312.8 561L299.2 559.5L285 555L279 552L258.8 540L225 513L204.8 493.5L168.8 455.2L159.8 441.8L156 435L150.8 419.2L148.5 411L146.2 393.8L147 377.2L150.8 363L157.5 349.5L162 343.5Z","c1":"M1171.5 413.2L1164.8 412.5L1164.8 450L1195.5 460.5L1225.5 462L1233 459.8L1237.5 461.2L1239.8 414.8Z","c3":"M235.5 516L272.2 546L315 559.5L319.5 557.2L317.2 489L312.8 488.2L297.8 478.5L267 453L220.5 502.5L226.5 507.8L228.8 513Z"};
+const PR=[...new Set(LOTS.map(l=>UNIT[l.t]))].sort((a,b)=>b-a);
+const lotOf=id=>LOTS.find(l=>l.id===id);
+const oku=n=>n==null||n===''?'':`${+(n/1e8).toFixed(2)}億円`;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const fday=k=>{if(!k)return'';const[y,m,d]=k.slice(0,10).split('-').map(Number);return`${y!==new Date().getFullYear()?y+'年':''}${m}月${d}日（${'日月火水木金土'[new Date(y,m-1,d).getDay()]}）`};
+const fym=k=>{const m=/^(\d{4})-(\d\d)/.exec(k||'');return m?`${m[1]}年${+m[2]}月`:k||''};
+const fdt=i=>{const d=new Date(i);return`${d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'/':''}${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${pad(d.getMinutes())}`};
+const S={rows:[],lots:{},staff:[],log:{},me:null,view:'list',st:'active',kind:'',q:'',open:null,lot:'①-01',want:null};
+const canEdit=()=>S.me&&S.me.role==='edit';
+const nameOf=e=>e==='customer'?'お客様':e==='system'?'自動':(S.staff.find(x=>x.email===e)||{}).name||e;
+const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className='toast'+(bad?' err':'');t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,bad?6000:2400)};
+
+const ask=(m,ok)=>new Promise(res=>{const d=$('#ask');d.returnValue='';$('#askT').textContent=m;$('#askOk').textContent=ok;d.addEventListener('close',()=>res(d.returnValue==='ok'),{once:true});d.showModal()});
+
+/* ログイン（Supabase Auth） */
+const KEY='hkb-staff';let sess=null,keep=false;
+try{const a=sessionStorage.getItem(KEY),b=localStorage.getItem(KEY);keep=!a&&!!b;sess=JSON.parse(a||b||'null')}catch(_){}
+const save=d=>{sess=d?{at:d.access_token,rt:d.refresh_token,exp:Date.now()+(d.expires_in||3600)*1000}:null;
+ try{sessionStorage.removeItem(KEY);localStorage.removeItem(KEY);if(sess)(keep?localStorage:sessionStorage).setItem(KEY,JSON.stringify(sess))}catch(_){}};
+const auth=(p,body)=>fetch(`${CFG.url}/auth/v1/${p}`,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error_description||d.msg||d.message||'ログインできませんでした');return d});
+let refreshing=null;
+const fresh=async()=>{if(!sess)throw new Error('auth');if(sess.exp-Date.now()>60000)return;
+ refreshing=refreshing||auth('token?grant_type=refresh_token',{refresh_token:sess.rt}).then(save).finally(()=>refreshing=null);
+ try{await refreshing}catch(_){save(null);throw new Error('auth')}};
+const api=async(p,o={})=>{try{
+ await fresh();
+ const r=await fetch(`${CFG.url}/rest/v1/${p}`,{method:o.method||'GET',headers:{apikey:CFG.key,Authorization:'Bearer '+sess.at,'Content-Type':'application/json',...(o.method==='PATCH'?{Prefer:'return=representation'}:{})},body:o.body?JSON.stringify(o.body):undefined});
+ const t=await r.text(),d=t?JSON.parse(t):null;
+ if(r.status===401){save(null);throw new Error('auth')}
+ if(!r.ok)throw new Error(d&&d.message||'HTTP '+r.status);
+ return d}catch(e){if(e.message==='auth')showLogin('ログインの有効期限が切れました。もう一度ログインしてください。');throw e}};
+const rpc=(n,b)=>api('rpc/'+n,{method:'POST',body:b||{}});
+const showLogin=m=>{closeD();$('#vApp').hidden=true;$('#vLogin').hidden=false;$('#fLogin').hidden=false;$('#fPass').hidden=true;$('#lMsg').hidden=!m;$('#lMsg').textContent=m||'';S.rows=[];S.log={};$('#rows').innerHTML='';$('#lp').innerHTML='';$('#lMail').focus()};
+const checkMe=async()=>{const me=await rpc('hk_me');if(!me){save(null);throw new Error('このアカウントは、オーダー管理に登録されていません。サイトの管理者にご連絡ください。')}S.me=me};
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const b=$('#lBtn');b.disabled=true;$('#lMsg').hidden=true;
+ try{keep=$('#lKeep').checked;save(await auth('token?grant_type=password',{email:$('#lMail').value.trim(),password:$('#lPass').value}));$('#lPass').value='';await checkMe();await start()}
+ catch(x){if(x.message!=='auth')showLogin(/Invalid login/i.test(x.message)?'メールアドレスかパスワードが違います。':/fetch|network/i.test(x.message)?'サーバーにつながりません。通信状況を確認してください。':x.message)}
+ b.disabled=false});
+$('#lForgot').addEventListener('click',async()=>{const m=$('#lMail').value.trim(),o=$('#lMsg');o.hidden=false;
+ if(!m){o.textContent='先にメールアドレスを入力してください。';$('#lMail').focus();return}
+ await auth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:m}).catch(()=>{});
+ o.textContent='登録済みのアドレスであれば、パスワード設定用のメールを送りました。メールのリンクから設定してください。'});
+const invite=()=>{const h=new URLSearchParams(location.hash.slice(1));if(!(h.get('access_token')&&/invite|recovery|signup|magiclink/.test(h.get('type')||'')))return false;
+ const tmp={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600};
+ history.replaceState(null,'',location.pathname);$('#vLogin').hidden=false;$('#fLogin').hidden=true;$('#fPass').hidden=false;
+ const H={apikey:CFG.key,Authorization:'Bearer '+tmp.access_token,'Content-Type':'application/json'};
+ fetch(CFG.url+'/auth/v1/user',{headers:H}).then(r=>r.json()).then(u=>$('#pWho').textContent=u.email||'').catch(()=>{});
+ $('#fPass').addEventListener('submit',async e=>{e.preventDefault();const a=$('#pNew').value,o=$('#pMsg');const say=m=>{o.textContent=m;o.hidden=false};o.hidden=true;
+  if(a.length<10)return say('10文字以上で入力してください。');if(a!==$('#pNew2').value)return say('2回の入力が一致しません。');
+  $('#pBtn').disabled=true;
+  try{const r=await fetch(CFG.url+'/auth/v1/user',{method:'PUT',headers:H,body:JSON.stringify({password:a})}),d=await r.json();if(!r.ok)throw new Error(d.msg||d.message||'設定できませんでした');save(tmp);$('#pNew').value=$('#pNew2').value='';await checkMe();await start()}
+  catch(x){say(/expired|invalid/i.test(x.message)?'リンクの有効期限が切れています。ログイン画面の「パスワードを忘れた・初めて設定する」から、もう一度送ってください。':x.message)}
+  $('#pBtn').disabled=false});
+ return true};
+$('#bOut').addEventListener('click',()=>{if(DEMO)return toast('デモ表示です。本番ではログイン画面に戻ります。');
+ fetch(CFG.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+sess.at}}).catch(()=>{});save(null);showLogin()});
+
+/* デモ（架空のデータ） */
+const demo=()=>{const at=h=>new Date(Date.now()-h*36e5).toISOString(),day=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)},ym=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return ymd(d).slice(0,7)};
+ S.me={email:'demo@example.com',name:'デモ 担当',org:'サイト管理',role:'edit'};
+ S.staff=[['demo@example.com','デモ 担当','サイト管理'],['owner@example.com','地権者 担当','地権者'],['agent@example.com','宅建業者 担当','宅建業者'],['build@example.com','設計・施工 担当','設計・施工']].map(([email,name,org])=>({email,name,org}));
+ const o=(n,h,kind,lot,lot2,plan,uses,floor,beds,budget,done_by,visit_wish,country,contact_lang,name,company,msg,status,assignee,vd,log=[])=>{const l=lotOf(lot),ref=`HKB-DEMO-${pad(n)}`;
+  S.log[ref]=[{at:at(h),who:'customer',action:'created',detail:''},...log.map(([x,who,action,detail])=>({at:at(x),who,action,detail}))];
+  return{ref,created_at:at(h),kind,lot,lot2,shown_price:l?UNIT[l.t]*TS:null,plan,uses,floor,beds,budget,done_by,visit_wish,country,contact_lang,name,company,email:`customer${pad(n)}@example.com`,tel:n%3?`000-0000-${pad(n).padStart(4,'0')}`:'',msg,site_lang:contact_lang,status,assignee,visit_date:vd,updated_at:at(h),updated_by:''}};
+ const O='owner@example.com',A='agent@example.com',B='build@example.com';
+ S.rows=[
+  o(1,1.4,'order','①-02','①-03','LOT PROPOSAL',['ご自身の別荘'],'300〜500㎡','4','3〜5億円','2031年まで',ym(2),'日本','ja','架空 太郎','','中庭は残しつつ、海側にもテラスがほしいです。車は3台置けますか。','new','',null),
+  o(2,6,'order','③-13','','LOT PROPOSAL',['ご自身の別荘','貸別荘・宿泊運用'],'200〜300㎡','3','1〜3億円','2032年以降',ym(3),'Singapore','en','Sample Tan','Example Capital Pte. Ltd.','We would like to know whether short-term rental is permitted, and how far the lot is from the shared club on foot.','new','',null),
+  o(3,20,'doc','','','',[],'','','','','','臺灣','zh-tw','範例 小姐','','希望收到各地塊的詳細資料。','new','',null),
+  o(4,52,'order','①-04','①-02','GRAND VILLA',['法人の保養所'],'500㎡以上','5以上','5〜10億円','2031年まで',ym(1),'日本','ja','見本 花子','見本ホールディングス株式会社','役員と来客の宿泊に使う想定です。2区画をまとめることもできますか。','visit','地権者 担当',day(9),[[50,O,'status','new>contacted'],[49,O,'assignee','地権者 担当'],[48,O,'note','お電話でご挨拶。2区画まとめての購入にも関心あり。'],[26,O,'visit_date',day(9)],[26,O,'status','contacted>visit']]),
+  o(5,75,'order','③-11','③-12','LOT PROPOSAL',['ご自身の別荘'],'200〜300㎡','3','1〜3億円','未定','','日本','ja','例示 一郎','','傾斜地の造成費が別にかかるのか教えてください。','talk','設計・施工 担当',null,[[70,A,'status','new>contacted'],[70,A,'assignee','設計・施工 担当'],[69,B,'note','造成費は測量後にお見積りすることをお伝えした。'],[44,A,'status','contacted>talk']]),
+  o(6,122,'q','①-09','','',[],'','','','','','대한민국','ko','예시 고객','','외국인도 토지를 구입할 수 있나요?','contacted','宅建業者 担当',null,[[118,A,'status','new>contacted'],[118,A,'assignee','宅建業者 担当']]),
+  o(7,210,'order','①-07','','COURTYARD',['移住・定住'],'100〜200㎡','2','1〜3億円','できるだけ早く','','日本','ja','仮名 二郎','','','won','宅建業者 担当',null,[[205,O,'status','new>visit'],[120,A,'status','visit>talk'],[30,A,'status','talk>won'],[30,A,'note','重要事項説明の日程を調整中。']]),
+  o(8,260,'order','①-01','','BESPOKE',['投資・その他'],'未定','未定','未定・相談したい','未定','','Hong Kong','zh-cn','示例 先生','Example Holdings','请告知预计的交付时间。','lost','宅建業者 担当',null,[[250,A,'status','new>contacted'],[200,A,'note','時期が合わず見送りとのこと。販売開始の案内は希望。'],[200,A,'status','contacted>lost']]),
+  o(9,300,'order','undecided','','PAVILION',['ご自身の別荘'],'〜100㎡','1','1億円未満','2032年以降',ym(5),'日本','ja','試験 三郎','','区画はまだ迷っています。海が見える場所を希望します。','contacted','地権者 担当',null,[[290,O,'status','new>contacted'],[290,O,'assignee','地権者 担当']])
+ ];
+ LOTS.forEach(l=>S.lots[l.id]='open');S.lots['①-04']='hold';S.lots['③-11']='hold';S.lots['①-07']='sold'};
+
+/* 読み込み */
+const load=async quiet=>{if(DEMO){render();return}
+ try{const[o,l,s]=await Promise.all([api('hk_orders?select=*&order=created_at.desc'),api('hk_lots?select=id,status'),api('hk_staff?select=email,name,org,role')]);
+  const had=new Set(S.rows.map(r=>r.ref)),first=!S.rows.length;
+  S.rows=o||[];S.staff=s||[];S.lots={};(l||[]).forEach(x=>S.lots[x.id]=x.status);S.at=new Date();render();
+  const n=S.rows.filter(r=>!had.has(r.ref)).length;if(quiet&&!first&&n)toast(`新しいオーダーが${n}件入りました`)}
+ catch(e){if(e.message!=='auth'&&!quiet)toast('読み込めませんでした。通信状況を確認してください。',true)}};
+const patch=async(r,b,m)=>{try{
+  if(DEMO){const L=S.log[r.ref];for(const k in b)if(b[k]!==r[k])L.push({at:new Date().toISOString(),who:S.me.email,action:k,detail:k==='status'?`${r.status}>${b.status}`:b[k]||''});Object.assign(r,b)}
+  else{const d=await api('hk_orders?ref=eq.'+encodeURIComponent(r.ref),{method:'PATCH',body:b});if(!d||!d.length)throw new Error('変更する権限がありません');Object.assign(r,d[0])}
+  render();if(S.open===r.ref)openD(r.ref,true);toast(m)}
+ catch(e){if(e.message!=='auth'){toast('変更できませんでした：'+e.message,true);if(S.open===r.ref)openD(r.ref,true)}}};
+const setLot=async(id,st)=>{if(S.lots[id]===st)return;
+ if(st==='sold'&&!await ask(`区画 ${id} を「成約済」にします。サイトの表示が変わり、この区画のオーダーは受けられなくなります。`,'成約済にする')){if(S.open)openD(S.open,true);return}
+ try{if(!DEMO)await rpc('hk_set_lot',{p_id:id,p_status:st});S.lots[id]=st;render();if(S.open)openD(S.open,true);toast(`区画 ${id} を「${LS[st]}」にしました`)}
+ catch(e){if(e.message!=='auth')toast('変更できませんでした：'+e.message,true)}};
+
+/* 一覧 */
+const MATCH={active:r=>r.status!=='lost'&&r.status!=='won',all:()=>true};
+const hit=r=>{if(!(MATCH[S.st]||(x=>x.status===S.st))(r))return false;if(S.kind&&r.kind!==S.kind)return false;if(!S.q)return true;
+ const h=[r.ref,r.name,r.company,r.email,r.tel,r.lot,r.lot2,r.country,r.assignee,r.msg].join(' ').normalize('NFKC').toLowerCase();return S.q.normalize('NFKC').toLowerCase().split(/\s+/).every(w=>h.includes(w))};
+const lotText=r=>r.lot==='undecided'?'区画は未定':r.lot||'区画の指定なし';
+const cnt=s=>S.rows.filter(MATCH[s]||(r=>r.status===s)).length;
+const stBadge=s=>`<span class="st" style="--c:var(--s-${s})">${ST[s]}</span>`;
+const render=()=>{
+ const v=S.rows.filter(r=>r.visit_date&&r.visit_date>=today()&&r.status!=='lost').sort((a,b)=>a.visit_date<b.visit_date?-1:1);
+ const T=[['new','未対応','件',cnt('new')?'hot':''],['visit','見学予定',v[0]?'次は '+fday(v[0].visit_date):'件',''],['talk','商談中','件',''],['won','成約','件','']];
+ $('#stats').innerHTML=T.map(([k,n,u,c])=>`<button type="button" class="stat ${c}" data-s="${k}" aria-pressed="${S.st===k}"><span>${n}</span><b>${cnt(k)}</b><small>${esc(u)}</small></button>`).join('');
+ $('#fSt').innerHTML=[['active','対応中'],...Object.entries(ST),['all','すべて']].map(([k,n])=>`<button type="button" data-s="${k}" aria-pressed="${S.st===k}">${n}<i>${cnt(k)}</i></button>`).join('');
+ const R=S.rows.filter(hit);
+ $('#rows').innerHTML=R.map(r=>{const l=lotOf(r.lot);return`<button type="button" class="row ${r.status}" data-ref="${esc(r.ref)}">
+  <span>${stBadge(r.status)}</span>
+  <span><b>${esc(r.name)}</b><small>${esc([r.company,r.country,r.contact_lang!=='ja'?LANG[r.contact_lang]+'で連絡':''].filter(Boolean).join('・'))}</small></span>
+  <span><span class="lots">${esc(lotText(r))}</span><small>${esc([KIND[r.kind],l&&r.shown_price?oku(r.shown_price):'',planOf(r)].filter(Boolean).join('・'))}</small></span>
+  <span>${esc(r.budget||'—')}<small>${r.visit_date?'見学 '+esc(fday(r.visit_date)):r.visit_wish?esc(fym(r.visit_wish))+'ごろ見学希望':'見学の予定なし'}</small></span>
+  <span>${esc(r.assignee||'—')}</span>
+  <span><small>${esc(fdt(r.created_at))}</small></span></button>`}).join('')||`<div class="empty">${S.rows.length?'条件に合うオーダーはありません。':'まだオーダーはありません。サイトのフォームから届くと、ここに表示されます。'}</div>`;
+ $('#upd').textContent=S.at?`最終更新 ${fdt(S.at)}（1分ごとに自動で更新）`:'';
+ $('#who').textContent=S.me.name||S.me.email;$('#org').textContent=S.me.org+(canEdit()?'':'・見るだけ');
+ plan()};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){S.st=S.st===s.dataset.s&&s.classList.contains('stat')?'active':s.dataset.s;render();return}const r=e.target.closest('[data-ref]');if(r){openD(r.dataset.ref)}});
+$('#fKind').addEventListener('change',e=>{S.kind=e.target.value;render()});
+$('#fQ').addEventListener('input',e=>{S.q=e.target.value.trim();render()});
+$('#bRel').addEventListener('click',async()=>{await load();toast('更新しました')});
+const view=v=>{S.view=v;$('#vList').hidden=v!=='list';$('#vLots').hidden=v!=='lots';$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));scrollTo(0,0);if(v==='lots')centre()};
+const centre=()=>{const b=$('.pl'),l=lotOf(S.lot);if(b.scrollWidth>b.clientWidth+4)b.scrollLeft=(l.x-20)/1300*b.scrollWidth-b.clientWidth/2};
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>view(b.dataset.v)));
+
+/* 区画 */
+const forLot=id=>S.rows.filter(r=>(r.lot===id||r.lot2===id)&&r.status!=='lost');
+const plan=()=>{
+ $('#plan').innerHTML=`<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" style="fill:var(--card)"/><line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--s-won)" stroke-width="4"/></pattern></defs>
+<rect class="m-sea" x="-60" y="100" width="1560" height="600"/><path class="m-land" d="${MAP.land}"/><path class="m-z2" d="${MAP.z2}"/><path class="m-for" d="${MAP.f1}${MAP.f3}"/><path class="m-road" d="${MAP.road}"/><path class="m-in" d="${MAP.r1}${MAP.r3a}${MAP.r3}"/><path class="m-com" d="${MAP.c1}${MAP.c3}"/>
+<text x="700" y="178" text-anchor="middle" style="font-size:15px">東シナ海</text><text x="248" y="232" text-anchor="middle">区画②（対象外）</text><text x="580" y="276" text-anchor="middle">県道206号線</text><text class="z" x="930" y="530">区画①</text><text class="z" x="610" y="602">区画③</text>
+${LOTS.map(l=>{const n=forLot(l.id).length,s=S.lots[l.id]||'open';return`<g class="lot ${s}${l.id===S.lot?' sel':''}" data-lot="${l.id}" tabindex="0" role="button" aria-label="${l.id} ${LS[s]} オーダー${n}件"><path d="${l.p}" style="${s==='sold'||l.id===S.lot?'':`fill:var(--p${PR.indexOf(UNIT[l.t])+1})`}"/><text class="no" x="${l.x}" y="${l.y+6}" text-anchor="middle">${l.id.slice(2)}</text>${n?`<circle cx="${l.x+17}" cy="${l.y-17}" r="10"/><text class="ct2" x="${l.x+17}" y="${l.y-13}" text-anchor="middle">${n}</text>`:''}</g>`}).join('')}`;
+ $('#key').innerHTML=`<span><i style="border-radius:50%;background:var(--warn);border-color:var(--warn)"></i>届いているオーダーの数（第二希望を含む）</span><span><i style="border:3px solid var(--s-talk)"></i>商談中</span><span><i style="background:repeating-linear-gradient(135deg,var(--s-won) 0 2px,var(--card) 2px 5px)"></i>成約済</span>`;
+ const l=lotOf(S.lot),s=S.lots[l.id]||'open',R=forLot(l.id);
+ $('#lp').innerHTML=`<h2>${l.id}</h2><p>${NAME[l.t]}</p><p class="pr">${oku(UNIT[l.t]*TS)}</p><p class="note" style="margin:0">3,000坪・坪${UNIT[l.t]/1e4}万円（予定）・海岸まで約${l.sea}m</p>
+ <div class="sec">サイトに出す販売状況</div>${lotSeg(l.id,s)}
+ <div class="sec">この区画へのオーダー ${R.length}件</div>${R.map(r=>`<button type="button" class="lo" data-ref="${esc(r.ref)}"><b>${esc(r.name)}</b> ${r.lot===l.id?'第一希望':'第二希望'}<small>${ST[r.status]}・${esc(fdt(r.created_at))}</small></button>`).join('')||'<p class="note">まだありません。</p>'}`};
+const lotSeg=(id,s)=>`<div class="seg">${Object.entries(LS).map(([k,n])=>`<button type="button" data-lst="${k}" data-id="${id}" style="--c:${LC[k]}" aria-pressed="${s===k}"${canEdit()?'':' disabled'}>${n}</button>`).join('')}</div>`;
+$('#plan').addEventListener('click',e=>{const g=e.target.closest('[data-lot]');if(g){S.lot=g.dataset.lot;plan();if(innerWidth<=1000)$('#lp').scrollIntoView({block:'start',behavior:'smooth'})}});
+$('#plan').addEventListener('keydown',e=>{const g=e.target.closest('[data-lot]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.lot=g.dataset.lot;plan();$(`#plan [data-lot="${S.lot}"]`).focus()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lst]');if(b)setLot(b.dataset.id,b.dataset.lst)});
+
+/* 詳細 */
+const logLine=x=>{const w=nameOf(x.who);
+ if(x.action==='note')return`<li><small>${esc(w)}　${esc(fdt(x.at))}</small><div class="n">${esc(x.detail)}</div></li>`;
+ const[a,b]=x.detail.split('>');
+ const t={created:'サイトから受け付け',status:`状態を「${ST[a]||a}」から「${ST[b]||b}」に変更`,assignee:x.detail?`担当を「${x.detail}」に変更`:'担当を空欄に変更',visit_date:x.detail?`見学日を${fday(x.detail)}に設定`:'見学日を取り消し'}[x.action]||x.action;
+ return`<li><small>${esc(w)}　${esc(fdt(x.at))}</small>${esc(t)}</li>`};
+const summary=r=>{const l=lotOf(r.lot);return[['受付番号',r.ref],['受付',fdt(r.created_at)],['種類',KIND[r.kind]],['希望の区画',lotText(r)+(l?`（${NAME[l.t]}${r.shown_price?'・'+oku(r.shown_price):''}）`:'')],['第二希望',r.lot2],['建築プラン',planOf(r)],['目的',(r.uses||[]).join('・')],['延床面積',r.floor],['寝室の数',r.beds],['建築のご予算',r.budget],['完成の希望',r.done_by],['見学の希望',fym(r.visit_wish)],['お名前',r.name],['会社名',r.company],['国・地域',r.country],['連絡の言語',LANG[r.contact_lang]],['メール',r.email],['電話',r.tel],['ご要望',r.msg]].filter(x=>x[1])};
+let last=null;
+const openD=async(ref,stay)=>{const r=S.rows.find(x=>x.ref===ref);if(!r)return;const d=$('#dr'),ed=canEdit(),dis=ed?'':' disabled',top=stay?d.scrollTop:0,draft=stay&&$('#nt')?$('#nt').value:'';
+ if(!stay)last=document.activeElement;S.open=ref;
+ const names=[...new Set([...S.staff.map(s=>s.name).filter(Boolean),r.assignee].filter(Boolean))],K=Object.fromEntries(summary(r));
+ const kv=a=>`<dl class="kv">${a.map(k=>`<div><dt>${k}</dt><dd>${esc(K[k]||'—')}</dd></div>`).join('')}</dl>`;
+ const lots=[...new Set([r.lot,r.lot2])].filter(lotOf);
+ d.innerHTML=`<header><div><small>${esc(r.ref)}　${KIND[r.kind]}　${esc(fdt(r.created_at))} 受付</small><h2 id="dName">${esc(r.name)}</h2>${r.company?`<small>${esc(r.company)}</small>`:''}</div><button type="button" class="x" id="dx" aria-label="閉じる">×</button></header><div class="db">
+ <div class="sec">状態</div><div class="seg">${Object.entries(ST).map(([k,n])=>`<button type="button" data-st="${k}" style="--c:var(--s-${k})" aria-pressed="${r.status===k}"${dis}>${n}</button>`).join('')}</div>
+ <div class="two" style="margin-top:14px"><label>担当<select id="as"${dis}><option value="">決まっていない</option>${names.map(n=>`<option${n===r.assignee?' selected':''}>${esc(n)}</option>`).join('')}</select></label><label>決まった見学日<input type="date" id="vd" value="${esc(r.visit_date||'')}"${dis}></label></div>
+ <div class="sec">連絡先</div>${kv(['メール','電話','連絡の言語','国・地域'])}
+ <div class="ct"><a class="btn" href="mailto:${encodeURIComponent(r.email).replace('%40','@')}?subject=${encodeURIComponent('HIRAKUBO PRIVATE ESTATES '+r.ref)}">メールを書く</a>${r.tel?`<a class="btn" href="tel:${esc(r.tel.replace(/[^\d+]/g,''))}">電話をかける</a>`:''}<button type="button" class="btn" id="cp">内容をコピー</button></div>
+ ${r.msg?`<div class="sec">ご要望・ご質問</div><p class="say">${esc(r.msg)}</p>`:''}
+ <div class="sec">希望の内容</div>${kv(r.kind==='order'?['希望の区画','第二希望','建築プラン','目的','延床面積','寝室の数','建築のご予算','完成の希望','見学の希望']:['希望の区画','見学の希望'])}
+ ${lots.length?`<div class="sec">希望区画の販売状況（サイトに出る表示）</div>${lots.map(i=>`<div class="lotl"><b>${i}</b><span>${NAME[lotOf(i).t]}<br>オーダー ${forLot(i).length}件</span><select data-lsel="${i}" style="width:auto" aria-label="区画 ${i} の販売状況"${dis}>${Object.entries(LS).map(([k,n])=>`<option value="${k}"${(S.lots[i]||'open')===k?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')}`:''}
+ <div class="sec">共有メモと履歴</div>${ed?`<textarea id="nt" rows="3" maxlength="2000" placeholder="例）お電話でご挨拶。2月の見学を希望。" aria-label="共有メモ"></textarea><div style="text-align:right;margin-top:8px"><button type="button" class="btn pri" id="nb">メモを残す</button></div>`:''}<ul class="tl" id="tl"></ul></div>`;
+ d.hidden=false;$('#scrim').hidden=false;document.body.style.overflow='hidden';d.scrollTop=top;if(draft&&$('#nt'))$('#nt').value=draft;if(!stay)$('#dx').focus();
+ const draw=()=>{if(S.open===ref)$('#tl').innerHTML=[...(S.log[ref]||[])].reverse().map(logLine).join('')};draw();
+ if(!DEMO)try{S.log[ref]=await api(`hk_log?select=at,who,action,detail&ref=eq.${encodeURIComponent(ref)}&order=id.asc`);draw()}catch(_){}};
+const closeD=()=>{S.open=null;$('#dr').hidden=true;$('#dr').innerHTML='';$('#scrim').hidden=true;document.body.style.overflow='';if(last&&last.isConnected)last.focus();last=null};
+$('#scrim').addEventListener('click',closeD);
+addEventListener('keydown',e=>{if($('#ask').open)return;if(e.key==='Escape'&&S.open)closeD();
+ if(e.key==='Tab'&&S.open){const f=[...$('#dr').querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea')];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+$('#dr').addEventListener('click',async e=>{const r=S.rows.find(x=>x.ref===S.open);if(!r)return;
+ if(e.target.closest('#dx'))return closeD();
+ const b=e.target.closest('[data-st]');if(b&&b.dataset.st!==r.status)return patch(r,{status:b.dataset.st},`「${ST[b.dataset.st]}」にしました`);
+ if(e.target.closest('#cp')){try{await navigator.clipboard.writeText(summary(r).map(x=>x.join('：')).join('\n'));toast('コピーしました')}catch(_){toast('コピーできませんでした',true)}}
+ const n=e.target.closest('#nb');if(n){const t=$('#nt').value.trim();if(!t)return $('#nt').focus();n.disabled=true;
+  try{if(DEMO)S.log[r.ref].push({at:new Date().toISOString(),who:S.me.email,action:'note',detail:t});else await rpc('hk_add_note',{p_ref:r.ref,p_text:t});$('#nt').value='';await openD(r.ref,true);toast('メモを残しました')}
+  catch(x){if(x.message!=='auth')toast('保存できませんでした：'+x.message,true);n.disabled=false}}});
+$('#dr').addEventListener('change',e=>{const r=S.rows.find(x=>x.ref===S.open);if(!r)return;
+ if(e.target.id==='as')patch(r,{assignee:e.target.value},'担当を変更しました');
+ if(e.target.id==='vd')patch(r,{visit_date:e.target.value||null},e.target.value?'見学日を設定しました':'見学日を取り消しました');
+ if(e.target.dataset.lsel){const i=e.target.dataset.lsel;setLot(i,e.target.value).then(()=>{if(S.open)openD(S.open,true)})}});
+
+/* Excel用（CSV）。=や+で始まる値は、式として動かないよう ' を付ける */
+$('#bCsv').addEventListener('click',()=>{const R=S.rows.filter(hit);if(!R.length)return toast('保存するオーダーがありません',true);
+ const H=['受付番号','受付日時','種類','状態','担当','見学日','希望の区画','第二希望','土地の予定価格','建築プラン','目的','延床面積','寝室の数','建築のご予算','完成の希望','見学の希望','お名前','会社名','国・地域','連絡の言語','メール','電話','ご要望'];
+ const q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+ const L=R.map(r=>[r.ref,fdt(r.created_at),KIND[r.kind],ST[r.status],r.assignee,r.visit_date||'',r.lot?lotText(r):'',r.lot2,r.shown_price||'',planOf(r),(r.uses||[]).join('・'),r.floor,r.beds,r.budget,r.done_by,r.visit_wish,r.name,r.company,r.country,LANG[r.contact_lang],r.email,r.tel,r.msg].map(q).join(','));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H.map(q).join(','),...L].join('\r\n')],{type:'text/csv'}));a.download=`hirakubo-orders-${today()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(DEMO?'デモ表示です。本番では、表示中のオーダーがファイルに保存されます。':`${R.length}件を保存しました`)});
+
+/* 開始 */
+const start=async()=>{$('#vLogin').hidden=true;$('#vApp').hidden=false;$('#demoBar').hidden=!DEMO;await load();if(S.want){const w=S.want;S.want=null;if(S.rows.some(r=>r.ref===w))openD(w);else toast('このオーダーは見つかりませんでした',true)}};
+const m=/^#o=([\w-]+)$/.exec(location.hash);if(m){S.want=m[1];history.replaceState(null,'',location.pathname)}
+setInterval(()=>{if(!DEMO&&sess&&!$('#vApp').hidden&&!S.open&&!document.hidden)load(true)},60000);
+if(DEMO){demo();start()}else if(!invite()){if(sess)checkMe().then(start).catch(e=>{if(e.message!=='auth')showLogin(e.message)});else showLogin()}
+})();
+</script>
+</body>
+</html>
